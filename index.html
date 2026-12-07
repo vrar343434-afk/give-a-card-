@@ -558,7 +558,6 @@
 /* ============================================================
    0. НАСТРОЙКИ БАЗЫ ДАННЫХ (JSONBIN.IO)
    ============================================================ */
-// ВСТАВЬ СЮДА СВОЙ КЛЮЧ (начинается с $2a$10$...)
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm'; 
 
 /* ============================================================
@@ -1211,7 +1210,7 @@ async function generateLink() {
       headers: {
         'Content-Type': 'application/json',
         'X-Master-Key': JSONBIN_KEY,
-        'X-Bin-Private': 'false' // Делаем запись публичной
+        'X-Bin-Private': 'false'
       },
       body: JSON.stringify(payload)
     });
@@ -1275,22 +1274,21 @@ async function showReceiver() {
   if (!hash.startsWith('#card=')) return;
 
   const receiverEl = document.getElementById('receiver');
-  const cardId = hash.slice(6); // Короткий ID
+  const cardId = hash.slice(6); 
   
   let card;
   try {
     // Запрашиваем данные из JSONBin по ID
-    const response = await fetch(`https://api.jsonbin.io/v3/b/${cardId}/latest`, {
+    const response = await fetch(`https://api.jsonbin.io/v3/b/${cardId}/latest?meta=false`, {
       headers: {
         'X-Master-Key': JSONBIN_KEY
       }
     });
     
     if (!response.ok) throw new Error('Открытка не найдена');
-    const data = await response.json();
-    card = data.record;
+    card = await response.json(); 
   } catch (e) {
-    console.error(e);
+    console.error("Ошибка загрузки:", e);
     receiverEl.innerHTML = `
       <div class="locked">
         <div class="lock-icon">⚠️</div>
@@ -1337,6 +1335,13 @@ async function showReceiver() {
         <div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%">
           <div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'}; font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div>
         </div>
+
+        <!-- Кнопка для отправки в MAX -->
+        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10;">
+            <a href="https://max.ru/se15249584_bot" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                Открыть в MAX
+            </a>
+        </div>
       </div>`;
   } else {
     // ===== ЗАМОК =====
@@ -1365,7 +1370,6 @@ async function showReceiver() {
     const nowMsk = getMskDate(Date.now());
     if (nowMsk.getMonth() === 11 && nowMsk.getDate() > 31) unlockYear++;
     
-    // ФИКС ВРЕМЕНИ: используем часовые пояса браузера
     const unlockDate = new Date(`${unlockYear}-12-31T00:00:00`);
     
     const fmtUnlockMsk = unlockDate.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
