@@ -558,8 +558,8 @@
 /* ============================================================
    0. НАСТРОЙКИ БАЗЫ ДАННЫХ (JSONBIN.IO)
    ============================================================ */
-// Вставь сюда свой X-Master-Key с сайта jsonbin.io
-const JSONBIN_KEY = 'ВСТАВЬ_СЮДА_ТВОЙ_КЛЮЧ'; 
+// Твой ключ уже вставлен сюда:
+const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm'; 
 
 /* ============================================================
    1. ДАННЫЕ
@@ -1210,7 +1210,8 @@ async function generateLink() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Master-Key': '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm'
+        'X-Master-Key': JSONBIN_KEY,
+        'X-Bin-Private': 'false' // Делаем запись публичной (доступной по ссылке)
       },
       body: JSON.stringify(payload)
     });
@@ -1218,7 +1219,7 @@ async function generateLink() {
     if (!response.ok) throw new Error('Ошибка сети');
     const data = await response.json();
     
-    // Получаем короткий ID (например, 65a3f...)
+    // Получаем короткий ID
     const shortId = data.metadata.id;
 
     // Формируем короткую ссылку
@@ -1274,7 +1275,7 @@ async function showReceiver() {
   if (!hash.startsWith('#card=')) return;
 
   const receiverEl = document.getElementById('receiver');
-  const cardId = hash.slice(6); // Это теперь просто короткий ID
+  const cardId = hash.slice(6); // Короткий ID
   
   let card;
   try {
@@ -1364,7 +1365,9 @@ async function showReceiver() {
     const nowMsk = getMskDate(Date.now());
     if (nowMsk.getMonth() === 11 && nowMsk.getDate() > 31) unlockYear++;
     
+    // ФИКС ВРЕМЕНИ: используем часовые пояса браузера
     const unlockDate = new Date(`${unlockYear}-12-31T00:00:00`);
+    
     const fmtUnlockMsk = unlockDate.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
     const fmtUnlockEkb = unlockDate.toLocaleString('ru-RU', { timeZone: 'Asia/Yekaterinburg', day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
 
