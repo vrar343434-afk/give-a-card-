@@ -558,7 +558,7 @@
 /* ============================================================
    0. НАСТРОЙКИ БАЗЫ ДАННЫХ (JSONBIN.IO)
    ============================================================ */
-// Твой ключ уже вставлен сюда:
+// ВСТАВЬ СЮДА СВОЙ КЛЮЧ (начинается с $2a$10$...)
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm'; 
 
 /* ============================================================
@@ -1211,7 +1211,7 @@ async function generateLink() {
       headers: {
         'Content-Type': 'application/json',
         'X-Master-Key': JSONBIN_KEY,
-        'X-Bin-Private': 'false' // Делаем запись публичной (доступной по ссылке)
+        'X-Bin-Private': 'false' // Делаем запись публичной
       },
       body: JSON.stringify(payload)
     });
