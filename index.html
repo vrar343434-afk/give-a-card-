@@ -430,7 +430,6 @@
       <div class="tab" data-tab="sound" onclick="switchTab('sound')">Звук</div>
     </div>
 
-    <!-- ФОН -->
     <div class="panel active" id="panel-bg">
       <div class="field">
         <label>Фоновая картинка</label>
@@ -455,7 +454,6 @@
       </div>
     </div>
 
-    <!-- ЭЛЕМЕНТЫ -->
     <div class="panel" id="panel-emoji">
       <div class="field" style="margin-bottom:20px;">
         <label>Своя картинка-стикер</label>
@@ -481,7 +479,6 @@
       <p style="margin-top:10px;font-size:.8rem;color:#a8c0d0">Клик — добавит новый элемент на открытку.</p>
     </div>
 
-    <!-- ТЕКСТ -->
     <div class="panel" id="panel-text">
       <div class="field">
         <label>Шрифт</label>
@@ -517,7 +514,6 @@
       </div>
     </div>
 
-    <!-- ИМЕНА -->
     <div class="panel" id="panel-names">
       <div class="field">
         <label>Имя получателя</label>
@@ -529,7 +525,6 @@
       </div>
     </div>
 
-    <!-- ЗВУК -->
     <div class="panel" id="panel-sound">
       <div class="field">
         <label>Выбери мелодию для открытки:</label>
@@ -558,7 +553,6 @@
       <div class="warn" id="linkWarn" style="display:none"></div>
     </div>
 
-    <!-- Напоминание у бота -->
     <div style="margin-top: 16px; padding: 16px; background: rgba(78,205,196,0.1); border-radius: 12px; border: 1px solid #4ecdc4; text-align: center;">
       <p style="margin-bottom: 8px; font-size: 0.9rem; color: #a8c0d0;">
         Хочешь, чтобы бот напомнил тебе об открытке 31 декабря?<br>
@@ -590,7 +584,6 @@ const STICKER_FILES = [
 ];
 
 const CARDS = BG_FILES.map(file => ({
-  emoji: '🖼️',
   bg: `url(${file}) center/cover no-repeat`,
   isImage: true
 }));
@@ -633,7 +626,6 @@ function renderCards() {
     const el = document.createElement('div');
     el.className = 'card';
     el.style.background = card.bg;
-    el.innerHTML = `<div><div class="emoji">${card.emoji}</div></div>`;
     el.onclick = () => openEditor(i);
     carousel.appendChild(el);
   });
@@ -990,7 +982,7 @@ function updatePreview() {
     document.getElementById('previewShade').style.background = 'transparent';
   }
   const t = state.text.trim();
-  previewText.textContent = t; // без заглушки
+  previewText.textContent = t;
   previewText.style.opacity = t ? 1 : 0;
   previewText.style.fontSize = state.fontSize + 'px';
   previewText.style.color = state.textColor;
@@ -1084,6 +1076,26 @@ function resetPositions() {
   state.textPos = { x: 50, y: 70 };
   updatePreview();
   showToast('Позиции сброшены', '#4ecdc4');
+}
+
+function previewCard() {
+  const previewData = {
+    mode: state.mode,
+    icons: state.icons,
+    b: state.imageData ? null : state.bg,
+    img: state.imageData || null,
+    asp: state.aspect,
+    t: state.text,
+    fs: state.fontSize,
+    tc: state.textColor,
+    tf: state.textFont,
+    al: state.align,
+    tp: state.textPos,
+    r: state.recipient,
+    s: state.sender,
+    snd: state.sound
+  };
+  renderReceiverCard(previewData, true);
 }
 
 /* ПИКЕР */
@@ -1258,40 +1270,7 @@ async function showReceiver() {
   const firstOpenTs = getFirstOpen(cardId);
   const unlocked = isDec31(firstOpenTs);
   if (unlocked) {
-    const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : '';
-    const signature = card.s ? `\n\n— ${card.s}` : '';
-    const fullText = escapeHtml(greeting + card.t + signature);
-    const aspect = card.asp || '3/4';
-    let bgStyle = card.img
-      ? `background:url(${card.img}) center/cover no-repeat;`
-      : `background:${card.b || '#1a2a38'};`;
-    let iconsHtml = '';
-    (card.icons || []).forEach(item => {
-      let content = '';
-      if (item.type === 'image') {
-        content = `<img src="${item.value}" class="big-img" draggable="false">`;
-      } else {
-        content = `<div class="big-emoji">${item.value}</div>`;
-      }
-      iconsHtml += `<div class="abs-item" style="left:${item.x}%;top:${item.y}%">${content}</div>`;
-    });
-    const selectedSound = card.snd || 1;
-    receiverEl.innerHTML = `
-      <div class="card-view" style="${bgStyle} aspect-ratio:${aspect};">
-        ${card.img ? '<div class="shade" style="background:rgba(0,0,0,.25)"></div>' : ''}
-        <div class="music-panel">
-          <button class="music-btn" data-melody="${selectedSound}" onclick="playMelody(${selectedSound})">${selectedSound}</button>
-        </div>
-        ${iconsHtml}
-        <div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%">
-          <div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'}; font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div>
-        </div>
-        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; text-align:center;">
-          <a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-            🔔 Напомнить об открытке в MAX
-          </a>
-        </div>
-      </div>`;
+    renderReceiverCard(card, false);
   } else {
     let firstIconHtml = '🔒';
     let isImageIcon = false;
@@ -1322,6 +1301,44 @@ async function showReceiver() {
     if (!isImageIcon) startIconAnimation();
   }
   receiverEl.classList.add('active');
+}
+
+function renderReceiverCard(card, isPreview) {
+  const receiverEl = document.getElementById('receiver');
+  const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : '';
+  const signature = card.s ? `\n\n— ${card.s}` : '';
+  const fullText = escapeHtml(greeting + card.t + signature);
+  const aspect = card.asp || '3/4';
+  let bgStyle = card.img
+    ? `background:url(${card.img}) center/cover no-repeat;`
+    : `background:${card.b || '#1a2a38'};`;
+  let iconsHtml = '';
+  (card.icons || []).forEach(item => {
+    let content = '';
+    if (item.type === 'image') {
+      content = `<img src="${item.value}" class="big-img" draggable="false">`;
+    } else {
+      content = `<div class="big-emoji">${item.value}</div>`;
+    }
+    iconsHtml += `<div class="abs-item" style="left:${item.x}%;top:${item.y}%">${content}</div>`;
+  });
+  const selectedSound = card.snd || 1;
+  receiverEl.innerHTML = `
+    <div class="card-view" style="${bgStyle} aspect-ratio:${aspect};">
+      ${card.img ? '<div class="shade" style="background:rgba(0,0,0,.25)"></div>' : ''}
+      <div class="music-panel">
+        <button class="music-btn" data-melody="${selectedSound}" onclick="playMelody(${selectedSound})">${selectedSound}</button>
+      </div>
+      ${iconsHtml}
+      <div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%">
+        <div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'}; font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div>
+      </div>
+      <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; text-align:center;">
+        <a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+          🔔 Напомнить об открытке в MAX
+        </a>
+      </div>
+    </div>`;
 }
 
 function startIconAnimation() {
