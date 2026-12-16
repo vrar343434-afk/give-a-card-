@@ -26,7 +26,7 @@
   .emoji-font, .card .emoji, .preview .big-emoji, .card-view .big-emoji, .emoji-item, .locked .lock-icon {
     font-family: var(--emoji-font);
   }
-  /* Часы */
+
   .clocks { position:fixed; top:14px; right:14px; z-index:50; display:flex; gap:10px; }
   .clock {
     background:rgba(0,0,0,.45); backdrop-filter:blur(8px);
@@ -43,7 +43,7 @@
     .clock { min-width:96px; padding:8px 10px; }
     .clock .time { font-size:1.05rem; }
   }
-  /* Снег */
+
   .snowflake {
     position:fixed; top:-10px; color:#fff; font-size:1.2em;
     opacity:.7; animation:fall linear infinite; pointer-events:none; z-index:1;
@@ -53,14 +53,12 @@
 
   header { text-align:center; padding:30px 20px 10px; position:relative; z-index:2; }
   header h1 {
-    font-size:2.5rem;
-    font-family: var(--font-christmas);
+    font-size:2.5rem; font-family: var(--font-christmas);
     background:linear-gradient(90deg,#ffd700,#ff6b6b,#4ecdc4);
     -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
   }
   header p { color:#a8c0d0; margin-top:8px; }
 
-  /* Карусель */
   .carousel-wrap { position:relative; max-width:1100px; margin:30px auto; padding:0 60px; z-index:2; }
   .carousel {
     display:flex; gap:20px; overflow-x:auto; scroll-behavior:smooth;
@@ -94,7 +92,6 @@
   .nav-btn:hover { background:#ffd700; color:#000; }
   .nav-btn.prev { left:5px; } .nav-btn.next { right:5px; }
 
-  /* Модалка */
   .modal {
     position:fixed; inset:0; background:rgba(0,0,0,.85);
     display:none; align-items:center; justify-content:center;
@@ -112,7 +109,6 @@
   }
   .close-btn:hover { opacity:1; color:#ff6b6b; }
 
-  /* Превью */
   .preview {
     border-radius:16px; position:relative;
     margin:0 auto 20px; overflow:hidden;
@@ -162,7 +158,6 @@
     pointer-events:none; white-space:nowrap;
   }
 
-  /* Вкладки */
   .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
   .tab {
     padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.15);
@@ -173,7 +168,6 @@
   .panel { display:none; }
   .panel.active { display:block; }
 
-  /* Поля */
   .field { margin-bottom:16px; }
   .field label { display:block; margin-bottom:6px; color:#a8c0d0; font-size:.9rem; }
   .field input[type=text], .field textarea {
@@ -204,7 +198,6 @@
   }
   .align-btn.active { background:#4ecdc4; color:#0f2027; border-color:#4ecdc4; }
 
-  /* Выбор шрифта */
   .font-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .font-btn {
     padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,.15);
@@ -214,7 +207,6 @@
   .font-btn:hover { background:rgba(255,255,255,.1); }
   .font-btn.active { background:#4ecdc4; color:#0f2027; border-color:#4ecdc4; }
 
-  /* Загрузка и вставка */
   .upload-box {
     border:2px dashed #4ecdc4; border-radius:14px; padding:20px;
     text-align:center; cursor:pointer; transition:.2s;
@@ -235,7 +227,6 @@
   }
   .paste-btn:hover { background: rgba(255,255,255,0.2); }
 
-  /* Сетка эмодзи и стикеров */
   .emoji-search {
     width:100%; padding:10px 14px; border-radius:10px;
     border:1px solid rgba(255,255,255,.15);
@@ -273,7 +264,6 @@
   }
   .send-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(255,215,0,.4); }
 
-  /* Результат */
   .result-box {
     display:none; margin-top:20px; padding:20px;
     background:rgba(78,205,196,.12); border:1px solid #4ecdc4; border-radius:14px;
@@ -292,7 +282,6 @@
   }
   .copy-btn:hover { background:#3ab7af; }
 
-  /* Получатель */
   .receiver {
     position:fixed; inset:0; z-index:150; display:none;
     align-items:center; justify-content:center; padding:20px;
@@ -319,7 +308,6 @@
   .card-view .abs-item .big-img { max-width:150px; max-height:150px; display:block; object-fit:contain; }
   .card-view .abs-item .msg { white-space:pre-wrap; }
 
-  /* Замок */
   .locked {
     text-align:center; max-width:500px; padding:40px;
     background:rgba(255,255,255,.06); border-radius:24px;
@@ -357,7 +345,6 @@
   .locked .status-line { margin-top:20px; font-size:.85rem; color:#a8c0d0; opacity:.7; line-height: 1.6; }
   .locked .from-sender { margin-top: 24px; font-size: 1.1rem; color: #4ecdc4; font-style: italic; font-family: var(--font-marck); }
 
-  /* Панель музыки */
   .music-panel {
     position: absolute; top: 16px; right: 16px;
     display: flex; gap: 8px; z-index: 20;
@@ -430,7 +417,7 @@
       <div class="shade" id="previewShade"></div>
       <div id="iconsContainer"></div>
       <div class="drag-item" id="dragText" style="left:50%;top:70%;">
-        <span id="previewText">Твой текст...</span>
+        <span id="previewText"></span>
       </div>
       <div class="preview-hint" id="previewHint">Двигай элементы. Клик по × чтобы удалить.</div>
     </div>
@@ -571,11 +558,14 @@
       <div class="warn" id="linkWarn" style="display:none"></div>
     </div>
 
-    <!-- Ссылка на бота в MAX -->
+    <!-- Напоминание у бота -->
     <div style="margin-top: 16px; padding: 16px; background: rgba(78,205,196,0.1); border-radius: 12px; border: 1px solid #4ecdc4; text-align: center;">
-      <p style="margin-bottom: 8px; font-size: 0.9rem; color: #a8c0d0;">Отправь эту ссылку другу, чтобы он открыл бота:</p>
-      <a href="https://max.ru/se15249584_bot" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-        Перейти в бота MAX
+      <p style="margin-bottom: 8px; font-size: 0.9rem; color: #a8c0d0;">
+        Хочешь, чтобы бот напомнил тебе об открытке 31 декабря?<br>
+        Нажми кнопку — бот выдаст специальную ссылку для напоминания.
+      </p>
+      <a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+        🔔 Поставить напоминание у бота
       </a>
     </div>
   </div>
@@ -585,14 +575,8 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-/* ============================================================
-   0. НАСТРОЙКИ БАЗЫ ДАННЫХ (JSONBIN.IO)
-   ============================================================ */
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
 
-/* ============================================================
-   1. ДАННЫЕ
-   ============================================================ */
 const BG_FILES = [
   'bg1.jpeg','bg2.jpeg','bg3.jpeg','bg4.jpeg','bg5.jpeg','bg6.jpeg',
   'bg7.png','bg8.png','bg9.jpeg','bg10.jpeg','bg11.png','bg12.jpg','bg13.png'
@@ -641,9 +625,7 @@ const EMOJI_LIST = [
   '💎','👑','🏆','🥇','🎯','🎮','🎲','🎭','🎨','🎬','📸','📷','💡','📚','📝','✏️','📌','🔮','🎈'
 ];
 
-/* ============================================================
-   2. КАРУСЕЛЬ
-   ============================================================ */
+/* КАРУСЕЛЬ */
 const carousel = document.getElementById('carousel');
 function renderCards() {
   carousel.innerHTML = '';
@@ -668,9 +650,7 @@ function scrollCarousel(dir) {
   carousel.scrollBy({ left: dir*300, behavior:'smooth' });
 }
 
-/* ============================================================
-   3. ЧАСЫ
-   ============================================================ */
+/* ЧАСЫ */
 function updateClocks() {
   const now = new Date();
   const ekb = new Date(now.getTime() + (5*60 + now.getTimezoneOffset())*60000);
@@ -687,9 +667,7 @@ function updateClocks() {
 updateClocks();
 setInterval(updateClocks, 1000);
 
-/* ============================================================
-   4. СОСТОЯНИЕ
-   ============================================================ */
+/* СОСТОЯНИЕ */
 const state = {
   mode: 'template',
   icons: [],
@@ -788,28 +766,22 @@ function renderTextColors() {
   });
 }
 
-/* ============================================================
-   5. ДОБАВЛЕНИЕ / УДАЛЕНИЕ ЭЛЕМЕНТОВ
-   ============================================================ */
+/* ЭЛЕМЕНТЫ */
 function addIconItem(type, value) {
   const id = 'icon_' + Date.now() + '_' + Math.random().toString(36).substr(2,5);
   const offset = state.icons.length * 5;
   const item = {
-    id,
-    type,
-    value,
+    id, type, value,
     x: 50 + (offset % 20) - 10,
     y: 30 + (offset % 20) - 10
   };
   state.icons.push(item);
   renderIcons();
 }
-
 function removeIconItem(id) {
   state.icons = state.icons.filter(i => i.id !== id);
   renderIcons();
 }
-
 function renderIcons() {
   iconsContainer.innerHTML = '';
   state.icons.forEach(item => {
@@ -828,23 +800,15 @@ function renderIcons() {
       const delBtn = document.createElement('button');
       delBtn.className = 'del-icon';
       delBtn.innerHTML = '×';
-      delBtn.onclick = (e) => {
-        e.stopPropagation();
-        removeIconItem(item.id);
-      };
+      delBtn.onclick = (e) => { e.stopPropagation(); removeIconItem(item.id); };
       el.appendChild(delBtn);
     }
-    makeDraggable(el, (x, y) => {
-      item.x = x;
-      item.y = y;
-    });
+    makeDraggable(el, (x, y) => { item.x = x; item.y = y; });
     iconsContainer.appendChild(el);
   });
 }
 
-/* ============================================================
-   6. ПЕРЕТАСКИВАНИЕ
-   ============================================================ */
+/* ПЕРЕТАСКИВАНИЕ */
 function makeDraggable(el, setPos) {
   let dragging = false;
   let rect = null;
@@ -865,11 +829,7 @@ function makeDraggable(el, setPos) {
     el.style.left = x + '%';
     el.style.top = y + '%';
   };
-  const end = () => {
-    if (!dragging) return;
-    dragging = false;
-    el.classList.remove('dragging');
-  };
+  const end = () => { if (!dragging) return; dragging = false; el.classList.remove('dragging'); };
   el.addEventListener('mousedown', e => {
     if (state.mode === 'template') return;
     if (e.target.classList.contains('del-icon')) return;
@@ -892,15 +852,10 @@ function makeDraggable(el, setPos) {
   window.addEventListener('touchend', end);
   el.addEventListener('dragstart', e => e.preventDefault());
 }
-
 makeDraggable(dragText, (x,y) => { state.textPos = { x, y }; });
 
-/* ============================================================
-   7. ФОРМАТ
-   ============================================================ */
-function applyAspect() {
-  preview.style.aspectRatio = state.aspect;
-}
+/* ФОРМАТ */
+function applyAspect() { preview.style.aspectRatio = state.aspect; }
 function detectAspect(imgW, imgH) {
   const ratio = imgW / imgH;
   if (ratio > 1.6)      return '16/9';
@@ -910,22 +865,18 @@ function detectAspect(imgW, imgH) {
   else                   return '9/16';
 }
 
-/* ============================================================
-   8. КАРТИНКИ (Фон и Стикеры)
-   ============================================================ */
+/* КАРТИНКИ */
 document.getElementById('imageInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   processBgImage(file);
 });
-
 document.getElementById('stickerInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   processStickerImage(file);
   e.target.value = '';
 });
-
 async function processBgImage(file) {
   try {
     const { dataUrl, width, height } = await compressImage(file, 1000, 0.8);
@@ -942,7 +893,6 @@ async function processBgImage(file) {
     showToast('Не удалось загрузить картинку', '#ff6b6b');
   }
 }
-
 async function processStickerImage(file) {
   try {
     const { dataUrl } = await compressImage(file, 400, 0.7);
@@ -953,7 +903,6 @@ async function processStickerImage(file) {
     showToast('Ошибка при загрузке картинки', '#ff6b6b');
   }
 }
-
 async function pasteFromClipboard(target) {
   try {
     const items = await navigator.clipboard.read();
@@ -963,24 +912,17 @@ async function pasteFromClipboard(target) {
       if (imageTypes.length > 0) {
         const blob = await item.getType(imageTypes[0]);
         const file = new File([blob], "pasted.png", { type: imageTypes[0] });
-        if (target === 'bg') {
-          await processBgImage(file);
-        } else {
-          await processStickerImage(file);
-        }
+        if (target === 'bg') { await processBgImage(file); } else { await processStickerImage(file); }
         imageFound = true;
         break;
       }
     }
-    if (!imageFound) {
-      showToast('В буфере нет картинки', '#ff6b6b');
-    }
+    if (!imageFound) showToast('В буфере нет картинки', '#ff6b6b');
   } catch (err) {
     console.error(err);
     showToast('Нет доступа к буферу или браузер не поддерживает', '#ff6b6b');
   }
 }
-
 window.addEventListener('paste', async (e) => {
   if (!modal.classList.contains('active')) return;
   const items = (e.clipboardData || e.originalEvent.clipboardData).items;
@@ -988,17 +930,12 @@ window.addEventListener('paste', async (e) => {
     if (item.type.indexOf('image') === 0) {
       const blob = item.getAsFile();
       if (!blob) continue;
-      if (activeTab === 'bg') {
-        await processBgImage(blob);
-      } else {
-        await processStickerImage(blob);
-      }
+      if (activeTab === 'bg') { await processBgImage(blob); } else { await processStickerImage(blob); }
       e.preventDefault();
       break;
     }
   }
 });
-
 function compressImage(file, maxSide, quality) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1014,10 +951,7 @@ function compressImage(file, maxSide, quality) {
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
         const isPng = file.type === 'image/png';
-        if (!isPng) {
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0, 0, w, h);
-        }
+        if (!isPng) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
         ctx.drawImage(img, 0, 0, w, h);
         const mime = isPng && maxSide <= 500 ? 'image/png' : 'image/jpeg';
         resolve({ dataUrl: canvas.toDataURL(mime, quality), width: w, height: h });
@@ -1030,21 +964,17 @@ function compressImage(file, maxSide, quality) {
   });
 }
 
-/* ============================================================
-   9. ТЕКСТ
-   ============================================================ */
+/* ТЕКСТ */
 document.getElementById('fontSize').addEventListener('input', (e) => {
   state.fontSize = parseInt(e.target.value);
   document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
   updatePreview();
 });
-
 function setAlign(a) {
   state.align = a;
   document.querySelectorAll('.align-btn').forEach(b => b.classList.toggle('active', b.dataset.align === a));
   updatePreview();
 }
-
 textInput.addEventListener('input', () => {
   state.text = textInput.value;
   updatePreview();
@@ -1060,8 +990,8 @@ function updatePreview() {
     document.getElementById('previewShade').style.background = 'transparent';
   }
   const t = state.text.trim();
-  previewText.textContent = t || 'Твой текст...';
-  previewText.style.opacity = t ? 1 : .5;
+  previewText.textContent = t; // без заглушки
+  previewText.style.opacity = t ? 1 : 0;
   previewText.style.fontSize = state.fontSize + 'px';
   previewText.style.color = state.textColor;
   previewText.style.fontFamily = state.textFont;
@@ -1071,9 +1001,7 @@ function updatePreview() {
   renderIcons();
 }
 
-/* ============================================================
-   10. РЕЖИМ
-   ============================================================ */
+/* РЕЖИМ */
 function setMode(mode) {
   state.mode = mode;
   if (mode === 'template') {
@@ -1103,7 +1031,6 @@ function openEditor(index) {
   generateBtn.textContent = 'Создать короткую ссылку';
   document.getElementById('imageInput').value = '';
   document.getElementById('stickerInput').value = '';
-
   if (index === -1) {
     state.bg = COLORS[0];
     state.imageData = null;
@@ -1115,7 +1042,7 @@ function openEditor(index) {
     state.align = 'center';
     state.recipient = '';
     state.sender = '';
-    state.icons = [{ id: 'init', type: 'emoji', value: '✨', x: 50, y: 30 }];
+    state.icons = [];
     state.textPos = { x: 50, y: 70 };
     state.sound = 1;
     textInput.value = '';
@@ -1130,16 +1057,14 @@ function openEditor(index) {
     state.imageData = null;
     state.aspect = '3/4';
     state.textFont = 'var(--font-christmas)';
-    state.icons = [{ id: 'tpl', type: 'emoji', value: '✨', x: 50, y: 30 }];
+    state.icons = [];
     state.textPos = { x: 50, y: 70 };
     state.sound = 1;
     setMode('template');
   }
-
   document.querySelectorAll('.font-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.font === state.textFont);
   });
-
   applyAspect();
   renderColors();
   renderBgGrid();
@@ -1150,9 +1075,7 @@ function openEditor(index) {
   updatePreview();
   modal.classList.add('active');
 }
-
 function closeEditor() { modal.classList.remove('active'); }
-
 function resetPositions() {
   state.icons.forEach((item, idx) => {
     item.x = 50 + (idx * 5);
@@ -1163,9 +1086,7 @@ function resetPositions() {
   showToast('Позиции сброшены', '#4ecdc4');
 }
 
-/* ============================================================
-   11. ПИКЕР ЭМОДЗИ И СТИКЕРОВ
-   ============================================================ */
+/* ПИКЕР */
 const emojiGrid = document.getElementById('emojiGrid');
 const emojiSearch = document.getElementById('emojiSearch');
 const stickerGrid = document.getElementById('stickerGrid');
@@ -1206,9 +1127,7 @@ function renderStickerGrid() {
   });
 }
 
-/* ============================================================
-   12. ГЕНЕРАЦИЯ ССЫЛКИ
-   ============================================================ */
+/* ГЕНЕРАЦИЯ ССЫЛКИ */
 async function generateLink() {
   if (!state.text.trim() && state.icons.length === 0 && !state.imageData) {
     showToast('Добавь текст, эмодзи или картинку!', '#ff6b6b');
@@ -1270,25 +1189,17 @@ function copyLink() {
   showToast('Ссылка скопирована!', '#4ecdc4');
 }
 
-/* ============================================================
-   13. МУЗЫКА (6 mp3-файлов)
-   ============================================================ */
+/* МУЗЫКА */
 let currentAudio = null;
 let currentMelody = null;
 
 function playMelody(num) {
   state.sound = num;
-  if (currentMelody === num) {
-    stopMelody();
-    return;
-  }
+  if (currentMelody === num) { stopMelody(); return; }
   stopMelody();
   currentMelody = num;
   currentAudio = new Audio(`${num}.mp3`);
-  currentAudio.play().catch(err => {
-    console.error('Ошибка воспроизведения:', err);
-    currentMelody = null;
-  });
+  currentAudio.play().catch(err => { console.error('Ошибка воспроизведения:', err); currentMelody = null; });
   document.querySelectorAll('.music-btn').forEach(b => {
     b.classList.toggle('playing', parseInt(b.dataset.melody) === num);
   });
@@ -1297,7 +1208,6 @@ function playMelody(num) {
     document.querySelectorAll('.music-btn').forEach(b => b.classList.remove('playing'));
   };
 }
-
 function stopMelody() {
   if (currentAudio) {
     currentAudio.pause();
@@ -1308,16 +1218,12 @@ function stopMelody() {
   document.querySelectorAll('.music-btn').forEach(b => b.classList.remove('playing'));
 }
 
-/* ============================================================
-   14. ПОЛУЧАТЕЛЬ
-   ============================================================ */
+/* ПОЛУЧАТЕЛЬ */
 const STORAGE_KEY = 'card_first_open_';
-
 function isDec31(ts = Date.now()) {
   const d = new Date(ts);
   return d.getMonth() === 11 && d.getDate() === 31;
 }
-
 function getFirstOpen(cardId) {
   const key = STORAGE_KEY + cardId;
   const raw = localStorage.getItem(key);
@@ -1380,8 +1286,10 @@ async function showReceiver() {
         <div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%">
           <div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'}; font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div>
         </div>
-        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10;">
-          <a href="https://max.ru/se15249584_bot" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">Открыть в MAX</a>
+        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; text-align:center;">
+          <a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            🔔 Напомнить об открытке в MAX
+          </a>
         </div>
       </div>`;
   } else {
@@ -1438,9 +1346,7 @@ function escapeHtml(s) {
 
 showReceiver();
 
-/* ============================================================
-   15. СНЕГ + TOAST
-   ============================================================ */
+/* СНЕГ + TOAST */
 function createSnow() {
   for (let i = 0; i < 40; i++) {
     const s = document.createElement('div');
