@@ -11,7 +11,6 @@
 
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  
   :root {
     --emoji-font: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
     --font-christmas: 'Mountains of Christmas', cursive;
@@ -19,17 +18,14 @@
     --font-lobster: 'Lobster', cursive;
     --font-marck: 'Marck Script', cursive;
   }
-
   body {
     font-family:'Segoe UI',system-ui,sans-serif;
     background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
     min-height:100vh; color:#fff; overflow-x:hidden;
   }
-
   .emoji-font, .card .emoji, .preview .big-emoji, .card-view .big-emoji, .emoji-item, .locked .lock-icon {
     font-family: var(--emoji-font);
   }
-
   /* Часы */
   .clocks { position:fixed; top:14px; right:14px; z-index:50; display:flex; gap:10px; }
   .clock {
@@ -47,7 +43,6 @@
     .clock { min-width:96px; padding:8px 10px; }
     .clock .time { font-size:1.05rem; }
   }
-
   /* Снег */
   .snowflake {
     position:fixed; top:-10px; color:#fff; font-size:1.2em;
@@ -106,7 +101,6 @@
     z-index:100; padding:20px; backdrop-filter:blur(4px);
   }
   .modal.active { display:flex; }
-
   .editor {
     background:#1a2a38; border-radius:22px; max-width:720px; width:100%;
     max-height:94vh; overflow-y:auto; padding:28px; position:relative;
@@ -131,7 +125,6 @@
     height:auto;
   }
   .preview .shade { position:absolute; inset:0; pointer-events:none; }
-  
   .drag-item {
     position:absolute; cursor:grab; padding:6px 10px; border-radius:8px;
     transition:outline .15s, background .15s;
@@ -232,23 +225,17 @@
   .upload-box .icon { font-size:2.5rem; margin-bottom:8px; font-family: var(--emoji-font); }
   .upload-box p { color:#a8c0d0; font-size:.9rem; }
   .upload-box input { display:none; }
-  
   .paste-btn {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
+    width: 100%; padding: 12px; margin-top: 10px;
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: 0.2s;
+    border-radius: 10px; color: #fff; cursor: pointer;
+    font-size: 0.9rem; transition: 0.2s;
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .paste-btn:hover { background: rgba(255,255,255,0.2); }
 
-  /* Сетка эмодзи */
+  /* Сетка эмодзи и стикеров */
   .emoji-search {
     width:100%; padding:10px 14px; border-radius:10px;
     border:1px solid rgba(255,255,255,.15);
@@ -256,7 +243,6 @@
     margin-bottom:12px;
   }
   .emoji-search:focus { outline:none; border-color:#4ecdc4; }
-
   .emoji-grid {
     display:grid; grid-template-columns:repeat(auto-fill, minmax(54px,1fr));
     gap:8px; max-height:240px; overflow-y:auto;
@@ -270,6 +256,7 @@
     font-family: var(--emoji-font);
   }
   .emoji-item:hover { background:rgba(78,205,196,.25); transform:scale(1.1); }
+  .emoji-item img { max-width:40px; max-height:40px; object-fit:contain; }
 
   .reset-btn {
     width:100%; padding:12px; border-radius:10px; margin-bottom:8px;
@@ -278,7 +265,6 @@
     font-size:.9rem; transition:.2s;
   }
   .reset-btn:hover { background:rgba(255,255,255,.12); }
-
   .send-btn {
     width:100%; padding:16px; border:none; border-radius:12px;
     background:linear-gradient(90deg,#ffd700,#ff9f43); color:#1a2a38;
@@ -314,7 +300,6 @@
     overflow-y:auto;
   }
   .receiver.active { display:flex; }
-
   .card-view {
     max-width:640px; width:100%; border-radius:24px; overflow:hidden;
     box-shadow:0 20px 60px rgba(0,0,0,.5);
@@ -325,7 +310,6 @@
   }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:scale(1); opacity:1; } }
   .card-view .shade { position:absolute; inset:0; }
-  
   .abs-item {
     position:absolute; padding:6px 10px; white-space:pre-wrap;
     word-wrap:break-word; line-height:1.4; text-align:center;
@@ -341,8 +325,8 @@
     background:rgba(255,255,255,.06); border-radius:24px;
     border:1px solid rgba(255,255,255,.1);
   }
-  .locked .lock-icon { 
-    font-size:6rem; line-height:1.1; margin-bottom:20px; 
+  .locked .lock-icon {
+    font-size:6rem; line-height:1.1; margin-bottom:20px;
     font-family: var(--emoji-font);
     animation: pulse 2s infinite, bounceIn 0.8s;
     display: inline-block;
@@ -353,7 +337,6 @@
     50% { transform: scale(1.2); }
     100% { transform: scale(1); opacity: 1; }
   }
-  
   .locked h2 { font-size:1.8rem; margin-bottom:14px; font-family: var(--font-christmas); }
   .locked p { color:#a8c0d0; line-height:1.6; margin-bottom:8px; }
   .locked .greeting { font-size: 1.2rem; color: #ffd700; margin-bottom: 16px; font-weight: 600; }
@@ -364,13 +347,11 @@
     font-family: var(--font-pacifico);
   }
   .locked .unlock-time {
-    margin-top: 16px;
-    padding: 12px;
+    margin-top: 16px; padding: 12px;
     background: rgba(255, 215, 0, 0.1);
     border-radius: 12px;
     border: 1px solid rgba(255, 215, 0, 0.3);
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.9rem; line-height: 1.6;
   }
   .locked .unlock-time b { color: #ffd700; }
   .locked .status-line { margin-top:20px; font-size:.85rem; color:#a8c0d0; opacity:.7; line-height: 1.6; }
@@ -378,30 +359,17 @@
 
   /* Панель музыки */
   .music-panel {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    display: flex;
-    gap: 8px;
-    z-index: 20;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    position: absolute; top: 16px; right: 16px;
+    display: flex; gap: 8px; z-index: 20;
+    flex-wrap: wrap; justify-content: flex-end;
   }
   .music-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,.3);
-    background: rgba(0,0,0,.35);
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(6px);
-    transition: .2s;
+    background: rgba(0,0,0,.35); color: #fff;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px); transition: .2s;
   }
   .music-btn:hover { background: rgba(78,205,196,.6); }
   .music-btn.playing { background: #4ecdc4; color: #0f2027; }
@@ -461,12 +429,9 @@
     <div class="preview" id="preview">
       <div class="shade" id="previewShade"></div>
       <div id="iconsContainer"></div>
-
-      <div class="drag-item" id="dragText"
-           style="left:50%;top:70%;">
+      <div class="drag-item" id="dragText" style="left:50%;top:70%;">
         <span id="previewText">Твой текст...</span>
       </div>
-
       <div class="preview-hint" id="previewHint">Двигай элементы. Клик по × чтобы удалить.</div>
     </div>
 
@@ -494,6 +459,10 @@
         </div>
       </div>
       <div class="field">
+        <label>Или выбери готовый фон</label>
+        <div class="bg-grid" id="bgGrid"></div>
+      </div>
+      <div class="field">
         <label>Или готовый градиент</label>
         <div class="color-row" id="colorRow"></div>
       </div>
@@ -513,6 +482,11 @@
             📋 Вставить из буфера (Ctrl+V)
           </button>
         </div>
+      </div>
+
+      <div class="field">
+        <label>Готовые стикеры</label>
+        <div class="emoji-grid" id="stickerGrid"></div>
       </div>
 
       <input type="text" class="emoji-search" id="emojiSearch" placeholder="Поиск эмодзи (ёлка, снег, подарок...)">
@@ -585,6 +559,7 @@
     </div>
 
     <button class="reset-btn" id="resetBtn" onclick="resetPositions()">Вернуть всё в центр</button>
+    <button class="reset-btn" onclick="previewCard()">👁️ Предпросмотр</button>
     <button class="send-btn" id="generateBtn" onclick="generateLink()">Создать короткую ссылку</button>
 
     <div class="result-box" id="resultBox">
@@ -613,37 +588,28 @@
 /* ============================================================
    0. НАСТРОЙКИ БАЗЫ ДАННЫХ (JSONBIN.IO)
    ============================================================ */
-const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm'; 
+const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
 
 /* ============================================================
    1. ДАННЫЕ
    ============================================================ */
-const CARDS = [
-  { emoji:'🎄', bg:'linear-gradient(135deg,#0f5132,#198754)' },
-  { emoji:'🎅', bg:'linear-gradient(135deg,#7b1e1e,#c0392b)' },
-  { emoji:'⛄', bg:'linear-gradient(135deg,#1e3c72,#2a5298)' },
-  { emoji:'🦌', bg:'linear-gradient(135deg,#5d4037,#8d6e63)' },
-  { emoji:'🕯️', bg:'linear-gradient(135deg,#4a148c,#7b1fa2)' },
-  { emoji:'🎁', bg:'linear-gradient(135deg,#b71c1c,#e53935)' },
-  { emoji:'❄️', bg:'linear-gradient(135deg,#0288d1,#4fc3f7)' },
-  { emoji:'🔔', bg:'linear-gradient(135deg,#f9a825,#fbc02d)' },
-  { emoji:'🌟', bg:'linear-gradient(135deg,#283593,#3949ab)' },
-  { emoji:'🧸', bg:'linear-gradient(135deg,#6d4c41,#a1887f)' },
-  { emoji:'🍾', bg:'linear-gradient(135deg,#004d40,#00796b)' },
-  { emoji:'🎆', bg:'linear-gradient(135deg,#311b92,#512da8)' },
-  { emoji:'🕊️', bg:'linear-gradient(135deg,#006064,#00838f)' },
-  { emoji:'🍊', bg:'linear-gradient(135deg,#e65100,#fb8c00)' },
-  { emoji:'🧦', bg:'linear-gradient(135deg,#880e4f,#c2185b)' },
-  { emoji:'🌲', bg:'linear-gradient(135deg,#1b5e20,#43a047)' },
-  { emoji:'🐧', bg:'linear-gradient(135deg,#01579b,#0277bd)' },
-  { emoji:'🧣', bg:'linear-gradient(135deg,#4e342e,#795548)' },
-  { emoji:'🍪', bg:'linear-gradient(135deg,#bf360c,#e64a19)' },
-  { emoji:'🌠', bg:'linear-gradient(135deg,#1a237e,#303f9f)' },
-  { emoji:'🎊', bg:'linear-gradient(135deg,#ad1457,#e91e63)' },
-  { emoji:'🍷', bg:'linear-gradient(135deg,#37474f,#546e7a)' },
-  { emoji:'🎿', bg:'linear-gradient(135deg,#0097a7,#00bcd4)' },
-  { emoji:'🎉', bg:'linear-gradient(135deg,#ef6c00,#f57c00)' },
+const BG_FILES = [
+  'bg1.jpeg','bg2.jpeg','bg3.jpeg','bg4.jpeg','bg5.jpeg','bg6.jpeg',
+  'bg7.png','bg8.png','bg9.jpeg','bg10.jpeg','bg11.png','bg12.jpg','bg13.png'
 ];
+
+const STICKER_FILES = [
+  'st1.png','st2.png','st3.png','st4.png','st5.png','st6.png',
+  'st7.png','st8.png','st9.png','st10.png','st11.png','st12.png',
+  'st13.png','st14.png','st15.png','st16.png','st17.png','st18.png',
+  'st19.png','st20.png','st21.png','st22.png','st23.png'
+];
+
+const CARDS = BG_FILES.map(file => ({
+  emoji: '🖼️',
+  bg: `url(${file}) center/cover no-repeat`,
+  isImage: true
+}));
 
 const COLORS = [
   'linear-gradient(135deg,#0f5132,#198754)',
@@ -726,8 +692,8 @@ setInterval(updateClocks, 1000);
    ============================================================ */
 const state = {
   mode: 'template',
-  icons: [], 
-  bg: CARDS[0].bg,
+  icons: [],
+  bg: COLORS[0],
   imageData: null,
   aspect: '3/4',
   text: '',
@@ -790,6 +756,26 @@ function renderColors() {
   });
 }
 
+function renderBgGrid() {
+  const grid = document.getElementById('bgGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  BG_FILES.forEach(file => {
+    const el = document.createElement('div');
+    el.className = 'emoji-item';
+    el.innerHTML = `<img src="${file}" alt="">`;
+    el.onclick = () => {
+      state.imageData = null;
+      state.bg = `url(${file}) center/cover no-repeat`;
+      state.aspect = '3/4';
+      applyAspect();
+      updatePreview();
+      renderColors();
+    };
+    grid.appendChild(el);
+  });
+}
+
 function renderTextColors() {
   textColorRow.innerHTML = '';
   TEXT_COLORS.forEach(c => {
@@ -826,24 +812,18 @@ function removeIconItem(id) {
 
 function renderIcons() {
   iconsContainer.innerHTML = '';
-  
   state.icons.forEach(item => {
     const el = document.createElement('div');
     el.className = 'drag-item';
     el.id = item.id;
     el.style.left = item.x + '%';
     el.style.top = item.y + '%';
-    
-    if (state.mode === 'template') {
-      el.classList.add('fixed');
-    }
-
+    if (state.mode === 'template') el.classList.add('fixed');
     if (item.type === 'image') {
       el.innerHTML = `<img src="${item.value}" class="big-img" draggable="false">`;
     } else {
       el.innerHTML = `<div class="big-emoji">${item.value}</div>`;
     }
-
     if (state.mode === 'custom') {
       const delBtn = document.createElement('button');
       delBtn.className = 'del-icon';
@@ -854,12 +834,10 @@ function renderIcons() {
       };
       el.appendChild(delBtn);
     }
-
     makeDraggable(el, (x, y) => {
       item.x = x;
       item.y = y;
     });
-
     iconsContainer.appendChild(el);
   });
 }
@@ -870,7 +848,6 @@ function renderIcons() {
 function makeDraggable(el, setPos) {
   let dragging = false;
   let rect = null;
-
   const start = (cx, cy) => {
     if (state.mode === 'template') return;
     dragging = true;
@@ -888,21 +865,19 @@ function makeDraggable(el, setPos) {
     el.style.left = x + '%';
     el.style.top = y + '%';
   };
-  const end = () => { 
+  const end = () => {
     if (!dragging) return;
-    dragging = false; 
-    el.classList.remove('dragging'); 
+    dragging = false;
+    el.classList.remove('dragging');
   };
-
-  el.addEventListener('mousedown', e => { 
-    if (state.mode === 'template') return; 
+  el.addEventListener('mousedown', e => {
+    if (state.mode === 'template') return;
     if (e.target.classList.contains('del-icon')) return;
-    e.preventDefault(); 
-    start(e.clientX, e.clientY); 
+    e.preventDefault();
+    start(e.clientX, e.clientY);
   });
   window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
   window.addEventListener('mouseup', end);
-
   el.addEventListener('touchstart', e => {
     if (state.mode === 'template') return;
     if (e.target.classList.contains('del-icon')) return;
@@ -957,10 +932,8 @@ async function processBgImage(file) {
     state.imageData = dataUrl;
     state.aspect = detectAspect(width, height);
     applyAspect();
-    
     state.textPos = { x: 50, y: 80 };
     dragText.style.left = '50%'; dragText.style.top = '80%';
-    
     updatePreview();
     renderColors();
     showToast('Формат подстроен под фото: ' + state.aspect, '#4ecdc4');
@@ -985,13 +958,11 @@ async function pasteFromClipboard(target) {
   try {
     const items = await navigator.clipboard.read();
     let imageFound = false;
-
     for (const item of items) {
       const imageTypes = item.types.filter(t => t.startsWith('image/'));
       if (imageTypes.length > 0) {
         const blob = await item.getType(imageTypes[0]);
         const file = new File([blob], "pasted.png", { type: imageTypes[0] });
-        
         if (target === 'bg') {
           await processBgImage(file);
         } else {
@@ -1001,7 +972,6 @@ async function pasteFromClipboard(target) {
         break;
       }
     }
-
     if (!imageFound) {
       showToast('В буфере нет картинки', '#ff6b6b');
     }
@@ -1013,13 +983,11 @@ async function pasteFromClipboard(target) {
 
 window.addEventListener('paste', async (e) => {
   if (!modal.classList.contains('active')) return;
-  
   const items = (e.clipboardData || e.originalEvent.clipboardData).items;
   for (const item of items) {
     if (item.type.indexOf('image') === 0) {
       const blob = item.getAsFile();
       if (!blob) continue;
-      
       if (activeTab === 'bg') {
         await processBgImage(blob);
       } else {
@@ -1051,7 +1019,6 @@ function compressImage(file, maxSide, quality) {
           ctx.fillRect(0, 0, w, h);
         }
         ctx.drawImage(img, 0, 0, w, h);
-        
         const mime = isPng && maxSide <= 500 ? 'image/png' : 'image/jpeg';
         resolve({ dataUrl: canvas.toDataURL(mime, quality), width: w, height: h });
       };
@@ -1092,7 +1059,6 @@ function updatePreview() {
     preview.style.backgroundSize = 'cover';
     document.getElementById('previewShade').style.background = 'transparent';
   }
-
   const t = state.text.trim();
   previewText.textContent = t || 'Твой текст...';
   previewText.style.opacity = t ? 1 : .5;
@@ -1100,10 +1066,8 @@ function updatePreview() {
   previewText.style.color = state.textColor;
   previewText.style.fontFamily = state.textFont;
   previewText.style.textAlign = state.align;
-  
   dragText.style.left = state.textPos.x + '%';
   dragText.style.top  = state.textPos.y + '%';
-
   renderIcons();
 }
 
@@ -1112,7 +1076,6 @@ function updatePreview() {
    ============================================================ */
 function setMode(mode) {
   state.mode = mode;
-
   if (mode === 'template') {
     document.querySelectorAll('.tab').forEach(t => {
       const show = t.dataset.tab === 'text' || t.dataset.tab === 'names' || t.dataset.tab === 'sound';
@@ -1155,7 +1118,6 @@ function openEditor(index) {
     state.icons = [{ id: 'init', type: 'emoji', value: '✨', x: 50, y: 30 }];
     state.textPos = { x: 50, y: 70 };
     state.sound = 1;
-    
     textInput.value = '';
     document.getElementById('recipientInput').value = '';
     document.getElementById('senderInput').value = '';
@@ -1168,7 +1130,7 @@ function openEditor(index) {
     state.imageData = null;
     state.aspect = '3/4';
     state.textFont = 'var(--font-christmas)';
-    state.icons = [{ id: 'tpl', type: 'emoji', value: card.emoji, x: 50, y: 30 }];
+    state.icons = [{ id: 'tpl', type: 'emoji', value: '✨', x: 50, y: 30 }];
     state.textPos = { x: 50, y: 70 };
     state.sound = 1;
     setMode('template');
@@ -1180,6 +1142,8 @@ function openEditor(index) {
 
   applyAspect();
   renderColors();
+  renderBgGrid();
+  renderStickerGrid();
   renderTextColors();
   renderEmojiPicker('');
   document.querySelectorAll('.align-btn').forEach(b => b.classList.toggle('active', b.dataset.align === 'center'));
@@ -1200,10 +1164,11 @@ function resetPositions() {
 }
 
 /* ============================================================
-   11. ПИКЕР ЭМОДЗИ
+   11. ПИКЕР ЭМОДЗИ И СТИКЕРОВ
    ============================================================ */
 const emojiGrid = document.getElementById('emojiGrid');
 const emojiSearch = document.getElementById('emojiSearch');
+const stickerGrid = document.getElementById('stickerGrid');
 
 function renderEmojiPicker(query) {
   emojiGrid.innerHTML = '';
@@ -1219,7 +1184,6 @@ function renderEmojiPicker(query) {
     const found = Object.entries(kw).find(([k]) => q.includes(k));
     if (found) filtered = found[1];
   }
-
   filtered.forEach(e => {
     const el = document.createElement('div');
     el.className = 'emoji-item';
@@ -1230,6 +1194,18 @@ function renderEmojiPicker(query) {
 }
 emojiSearch.addEventListener('input', (e) => renderEmojiPicker(e.target.value));
 
+function renderStickerGrid() {
+  if (!stickerGrid) return;
+  stickerGrid.innerHTML = '';
+  STICKER_FILES.forEach(file => {
+    const el = document.createElement('div');
+    el.className = 'emoji-item';
+    el.innerHTML = `<img src="${file}" alt="">`;
+    el.onclick = () => addIconItem('image', file);
+    stickerGrid.appendChild(el);
+  });
+}
+
 /* ============================================================
    12. ГЕНЕРАЦИЯ ССЫЛКИ
    ============================================================ */
@@ -1238,10 +1214,8 @@ async function generateLink() {
     showToast('Добавь текст, эмодзи или картинку!', '#ff6b6b');
     return;
   }
-
   state.recipient = document.getElementById('recipientInput').value.trim();
   state.sender = document.getElementById('senderInput').value.trim();
-
   const payload = {
     mode: state.mode,
     icons: state.icons,
@@ -1258,11 +1232,9 @@ async function generateLink() {
     s: state.sender,
     snd: state.sound
   };
-
   try {
     generateBtn.textContent = 'Сохранение...';
     generateBtn.disabled = true;
-
     const response = await fetch("https://api.jsonbin.io/v3/b", {
       method: 'POST',
       headers: {
@@ -1272,18 +1244,14 @@ async function generateLink() {
       },
       body: JSON.stringify(payload)
     });
-
     if (!response.ok) throw new Error('Ошибка сети');
     const data = await response.json();
     const shortId = data.metadata.id;
-
     const base = location.origin + location.pathname;
     const shortLink = `${base}#card=${shortId}`;
-
     linkOutput.value = shortLink;
     resultBox.classList.add('active');
     linkOutput.select();
-
     document.getElementById('linkWarn').style.display = 'none';
     showToast('Короткая ссылка готова!', '#4ecdc4');
   } catch (e) {
@@ -1310,24 +1278,20 @@ let currentMelody = null;
 
 function playMelody(num) {
   state.sound = num;
-
   if (currentMelody === num) {
     stopMelody();
     return;
   }
   stopMelody();
-
   currentMelody = num;
   currentAudio = new Audio(`${num}.mp3`);
   currentAudio.play().catch(err => {
     console.error('Ошибка воспроизведения:', err);
     currentMelody = null;
   });
-
   document.querySelectorAll('.music-btn').forEach(b => {
     b.classList.toggle('playing', parseInt(b.dataset.melody) === num);
   });
-
   currentAudio.onended = () => {
     currentMelody = null;
     document.querySelectorAll('.music-btn').forEach(b => b.classList.remove('playing'));
@@ -1345,7 +1309,7 @@ function stopMelody() {
 }
 
 /* ============================================================
-   14. ПОЛУЧАТЕЛЬ (ЧТЕНИЕ ИЗ БАЗЫ)
+   14. ПОЛУЧАТЕЛЬ
    ============================================================ */
 const STORAGE_KEY = 'card_first_open_';
 
@@ -1366,18 +1330,15 @@ function getFirstOpen(cardId) {
 async function showReceiver() {
   const hash = location.hash;
   if (!hash.startsWith('#card=')) return;
-
   const receiverEl = document.getElementById('receiver');
-  const cardId = hash.slice(6); 
-  
+  const cardId = hash.slice(6);
   let card;
   try {
     const response = await fetch(`https://api.jsonbin.io/v3/b/${cardId}/latest?meta=false`, {
       headers: { 'X-Master-Key': JSONBIN_KEY }
     });
-    
     if (!response.ok) throw new Error('Открытка не найдена');
-    card = await response.json(); 
+    card = await response.json();
   } catch (e) {
     console.error("Ошибка загрузки:", e);
     receiverEl.innerHTML = `
@@ -1388,21 +1349,16 @@ async function showReceiver() {
     receiverEl.classList.add('active');
     return;
   }
-
   const firstOpenTs = getFirstOpen(cardId);
   const unlocked = isDec31(firstOpenTs);
-
   if (unlocked) {
-    // ===== ОТКРЫТА =====
     const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : '';
     const signature = card.s ? `\n\n— ${card.s}` : '';
     const fullText = escapeHtml(greeting + card.t + signature);
-
     const aspect = card.asp || '3/4';
     let bgStyle = card.img
       ? `background:url(${card.img}) center/cover no-repeat;`
       : `background:${card.b || '#1a2a38'};`;
-
     let iconsHtml = '';
     (card.icons || []).forEach(item => {
       let content = '';
@@ -1411,41 +1367,26 @@ async function showReceiver() {
       } else {
         content = `<div class="big-emoji">${item.value}</div>`;
       }
-      iconsHtml += `
-        <div class="abs-item" style="left:${item.x}%;top:${item.y}%">
-          ${content}
-        </div>`;
+      iconsHtml += `<div class="abs-item" style="left:${item.x}%;top:${item.y}%">${content}</div>`;
     });
-
     const selectedSound = card.snd || 1;
-
     receiverEl.innerHTML = `
       <div class="card-view" style="${bgStyle} aspect-ratio:${aspect};">
         ${card.img ? '<div class="shade" style="background:rgba(0,0,0,.25)"></div>' : ''}
-
-        <!-- Панель музыки (только выбранная) -->
         <div class="music-panel">
           <button class="music-btn" data-melody="${selectedSound}" onclick="playMelody(${selectedSound})">${selectedSound}</button>
         </div>
-        
         ${iconsHtml}
-
         <div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%">
           <div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'}; font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div>
         </div>
-
-        <!-- Кнопка для отправки в MAX -->
         <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10;">
-            <a href="https://max.ru/se15249584_bot" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                Открыть в MAX
-            </a>
+          <a href="https://max.ru/se15249584_bot" target="_blank" style="display: inline-block; background: #4ecdc4; color: #0f2027; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">Открыть в MAX</a>
         </div>
       </div>`;
   } else {
-    // ===== ЗАМОК =====
-    let firstIconHtml = '🔒'; 
+    let firstIconHtml = '🔒';
     let isImageIcon = false;
-
     if (card.icons && card.icons.length > 0) {
       const first = card.icons[0];
       if (first.type === 'image') {
@@ -1455,39 +1396,22 @@ async function showReceiver() {
         firstIconHtml = first.value;
       }
     }
-    
     const greeting = card.r ? `<div class="greeting">Для: ${escapeHtml(card.r)}</div>` : '';
-    
     const openDate = new Date(firstOpenTs);
     const fmtFirstOpen = openDate.toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-
     const fromSender = card.s ? `<div class="from-sender">От: ${escapeHtml(card.s)}</div>` : '';
-
     receiverEl.innerHTML = `
       <div class="locked">
         <div class="lock-icon" id="animatedIcon">${firstIconHtml}</div>
         ${greeting}
-        
         <h2>Открытка пока запечатана</h2>
         <p>Кто-то отправил тебе новогоднюю открытку,<br>но её можно открыть только в особый день.</p>
-        
         <div class="date-badge">31 декабря</div>
-        
-        <div class="unlock-time">
-          Откроется <b>31 декабря</b> по вашему местному времени.
-        </div>
-
-        <div class="status-line">
-          Время вашего первого открытия:<br>
-          <b>${fmtFirstOpen}</b>
-        </div>
-
+        <div class="unlock-time">Откроется <b>31 декабря</b> по вашему местному времени.</div>
+        <div class="status-line">Время вашего первого открытия:<br><b>${fmtFirstOpen}</b></div>
         ${fromSender}
       </div>`;
-    
-    if (!isImageIcon) {
-      startIconAnimation();
-    }
+    if (!isImageIcon) startIconAnimation();
   }
   receiverEl.classList.add('active');
 }
@@ -1496,17 +1420,14 @@ function startIconAnimation() {
   const el = document.getElementById('animatedIcon');
   if (!el) return;
   if (el.querySelector('img')) return;
-
   const emojis = ['🔒', '⛄', '🎄', '🔔', '🎁', '❄️', '🦌', '✨', '🧸', '🌟'];
   let idx = 0;
-  
   el.style.animation = 'pulse 2s infinite, bounceIn 0.8s';
-
   setInterval(() => {
     idx = (idx + 1) % emojis.length;
     el.textContent = emojis[idx];
     el.style.animation = 'none';
-    el.offsetHeight; 
+    el.offsetHeight;
     el.style.animation = 'pulse 2s infinite, bounceIn 0.8s';
   }, 2500);
 }
