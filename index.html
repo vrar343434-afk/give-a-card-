@@ -152,29 +152,14 @@
   .toast.show { transform:translateX(-50%) translateY(0); }
 
   @media (max-width:600px) {
-    .clocks {
-      top: 10px;
-      bottom: auto;
-      right: 10px;
-      transform: none;
-      gap: 6px;
-    }
-    .clock {
-      min-width: 0;
-      padding: 6px 8px;
-      border-radius: 10px;
-    }
-    .clock .city { font-size: .55rem; margin-bottom: 2px; }
-    .clock .time { font-size: .9rem; }
-    .clock .date { font-size: .55rem; }
-
-    header { padding-top: 70px; }
-
-    .picker-wrap { margin: 16px auto; padding: 0 12px; }
-    .picker-custom { margin-bottom: 20px; }
-
-    .card { flex:0 0 220px; height:300px; }
-    .card .emoji { font-size:4rem; }
+    .clocks { top:10px; bottom:auto; right:10px; transform:none; gap:6px; }
+    .clock { min-width:0; padding:6px 8px; border-radius:10px; }
+    .clock .city { font-size:.55rem; margin-bottom:2px; }
+    .clock .time { font-size:.9rem; }
+    .clock .date { font-size:.55rem; }
+    header { padding-top:70px; }
+    .picker-wrap { margin:16px auto; padding:0 12px; }
+    .picker-custom { margin-bottom:20px; }
     header h1 { font-size:1.8rem; }
     .editor { padding:20px; }
     .card-view .abs-item .big-emoji { font-size:3.5rem; }
@@ -393,7 +378,7 @@ function updateClocks() {
 updateClocks();
 setInterval(updateClocks, 1000);
 
-const state = { mode:'template', icons:[], bg:COLORS[0], imageData:null, aspect:'3/4', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1 };
+const state = { mode:'template', icons:[], bg:COLORS[0], imageData:null, aspect:'3/4', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1, textScale:1 };
 const modal = document.getElementById('modal');
 const preview = document.getElementById('preview');
 const iconsContainer = document.getElementById('iconsContainer');
@@ -440,7 +425,14 @@ function renderBgGrid() {
     const el = document.createElement('div');
     el.className = 'emoji-item';
     el.innerHTML = `<img src="${file}" alt="">`;
-    el.onclick = () => { state.imageData = null; state.bg = `url(${file}) center/cover no-repeat`; state.aspect = '3/4'; applyAspect(); updatePreview(); renderColors(); };
+    el.onclick = () => {
+      state.imageData = null;
+      state.bg = `url(${file}) center/cover no-repeat`;
+      state.aspect = 'auto';
+      applyAspect();
+      updatePreview();
+      renderColors();
+    };
     grid.appendChild(el);
   });
 }
@@ -458,7 +450,7 @@ function renderTextColors() {
 function addIconItem(type, value) {
   const id = 'icon_' + Date.now() + '_' + Math.random().toString(36).substr(2,5);
   const offset = state.icons.length * 5;
-  state.icons.push({ id, type, value, x: 50 + (offset % 20) - 10, y: 30 + (offset % 20) - 10 });
+  state.icons.push({ id, type, value, x: 50 + (offset % 20) - 10, y: 30 + (offset % 20) - 10, scale: 1 });
   renderIcons();
 }
 function removeIconItem(id) { state.icons = state.icons.filter(i => i.id !== id); renderIcons(); }
@@ -470,6 +462,7 @@ function renderIcons() {
     el.id = item.id;
     el.style.left = item.x + '%';
     el.style.top = item.y + '%';
+    el.style.transform = `translate(-50%,-50%) scale(${item.scale || 1})`;
     if (state.mode === 'template') el.classList.add('fixed');
     if (item.type === 'image') el.innerHTML = `<img src="${item.value}" class="big-img" draggable="false">`;
     else el.innerHTML = `<div class="big-emoji">${item.value}</div>`;
@@ -496,6 +489,23 @@ function makeDraggable(el, setPos) {
   window.addEventListener('touchmove', e => { if (!dragging || e.touches.length !== 1) return; e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); }, { passive:false });
   window.addEventListener('touchend', end);
   el.addEventListener('dragstart', e => e.preventDefault());
+
+  // Масштаб колёсиком
+  el.addEventListener('wheel', e => {
+    if (state.mode === 'template') return;
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.1 : -0.1;
+    if (el.id === 'dragText') {
+      state.textScale = Math.max(0.3, Math.min(4, (state.textScale || 1) + delta));
+      el.style.transform = `translate(-50%,-50%) scale(${state.textScale})`;
+    } else {
+      const item = state.icons.find(i => i.id === el.id);
+      if (item) {
+        item.scale = Math.max(0.3, Math.min(4, (item.scale || 1) + delta));
+        el.style.transform = `translate(-50%,-50%) scale(${item.scale})`;
+      }
+    }
+  }, { passive:false });
 }
 makeDraggable(dragText, (x,y) => { state.textPos = { x, y }; });
 function applyAspect() { preview.style.aspectRatio = state.aspect; }
@@ -556,6 +566,7 @@ function updatePreview() {
   const t = state.text.trim(); previewText.textContent = t; previewText.style.opacity = t ? 1 : 0;
   previewText.style.fontSize = state.fontSize + 'px'; previewText.style.color = state.textColor; previewText.style.fontFamily = state.textFont; previewText.style.textAlign = state.align;
   dragText.style.left = state.textPos.x + '%'; dragText.style.top = state.textPos.y + '%';
+  dragText.style.transform = `translate(-50%,-50%) scale(${state.textScale || 1})`;
   renderIcons();
 }
 function setMode(mode) {
@@ -563,7 +574,7 @@ function setMode(mode) {
   if (mode === 'template') {
     document.querySelectorAll('.tab').forEach(t => { const show = t.dataset.tab === 'text' || t.dataset.tab === 'names' || t.dataset.tab === 'sound'; t.style.display = show ? '' : 'none'; });
     switchTab('text'); dragText.classList.add('fixed'); previewHint.style.display = 'none'; resetBtn.style.display = 'none';
-    state.textPos = { x:50, y:70 }; state.aspect = '3/4'; applyAspect();
+    state.textPos = { x:50, y:70 }; applyAspect();
   } else {
     document.querySelectorAll('.tab').forEach(t => { t.style.display = ''; });
     switchTab('bg'); dragText.classList.remove('fixed'); previewHint.style.display = ''; resetBtn.style.display = '';
@@ -574,11 +585,11 @@ function openEditor(index) {
   resultBox.classList.remove('active'); generateBtn.textContent = 'Создать короткую ссылку';
   document.getElementById('imageInput').value = ''; document.getElementById('stickerInput').value = '';
   if (index === -1) {
-    state.bg = COLORS[0]; state.imageData = null; state.aspect = '3/4'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1;
+    state.bg = COLORS[0]; state.imageData = null; state.aspect = '3/4'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     textInput.value = ''; document.getElementById('recipientInput').value = ''; document.getElementById('senderInput').value = ''; document.getElementById('fontSize').value = 20; document.getElementById('fontSizeVal').textContent = '20px';
     setMode('custom');
   } else {
-    state.bg = `url(${BG_FILES[index]}) center/cover no-repeat`; state.imageData = null; state.aspect = '3/4'; state.textFont = 'var(--font-christmas)'; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1;
+    state.bg = `url(${BG_FILES[index]}) center/cover no-repeat`; state.imageData = null; state.aspect = 'auto'; state.textFont = 'var(--font-christmas)'; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     setMode('template');
   }
   document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('active', b.dataset.font === state.textFont));
@@ -587,7 +598,7 @@ function openEditor(index) {
   updatePreview(); modal.classList.add('active');
 }
 function closeEditor() { modal.classList.remove('active'); }
-function resetPositions() { state.icons.forEach((item, idx) => { item.x = 50 + (idx * 5); item.y = 30 + (idx * 5); }); state.textPos = { x:50, y:70 }; updatePreview(); showToast('Позиции сброшены', '#4ecdc4'); }
+function resetPositions() { state.icons.forEach((item, idx) => { item.x = 50 + (idx * 5); item.y = 30 + (idx * 5); item.scale = 1; }); state.textPos = { x:50, y:70 }; state.textScale = 1; updatePreview(); showToast('Позиции сброшены', '#4ecdc4'); }
 function previewCard() {
   const previewData = { mode: state.mode, icons: state.icons, b: state.imageData ? null : state.bg, img: state.imageData || null, asp: state.aspect, t: state.text, fs: state.fontSize, tc: state.textColor, tf: state.textFont, al: state.align, tp: state.textPos, r: state.recipient, s: state.sender, snd: state.sound, from_bot: false };
   renderReceiverCard(previewData, true, null);
@@ -653,7 +664,6 @@ async function showReceiver() {
   const isPreview = previewParam && card.preview === previewParam;
 
   const firstOpenTs = getFirstOpen(cardId);
-  // Если открытка из бота — без кода не открываем (даже 31 декабря)
   const unlocked = isPreview || (!card.from_bot && isDec31(firstOpenTs));
 
   if (unlocked) {
