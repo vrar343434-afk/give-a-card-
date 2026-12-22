@@ -23,6 +23,7 @@
     min-height:100vh; color:#fff; overflow-x:hidden;
   }
   .emoji-font, .card .emoji, .preview .big-emoji, .card-view .big-emoji, .emoji-item, .locked .lock-icon { font-family: var(--emoji-font); }
+
   .clocks { position:fixed; top:14px; right:14px; z-index:50; display:flex; gap:10px; }
   .clock { background:rgba(0,0,0,.45); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:10px 14px; text-align:center; min-width:110px; }
   .clock .city { font-size:.7rem; letter-spacing:1px; color:#a8c0d0; text-transform:uppercase; margin-bottom:4px; }
@@ -30,11 +31,7 @@
   .clock .date { font-size:.7rem; color:#a8c0d0; margin-top:2px; }
   .clock.dec31 { border-color:#4ecdc4; box-shadow:0 0 18px rgba(78,205,196,.5); }
   .clock.dec31 .time { color:#4ecdc4; }
-  @media (max-width:600px) {
-    .clocks { top:auto; bottom:14px; right:50%; transform:translateX(50%); }
-    .clock { min-width:96px; padding:8px 10px; }
-    .clock .time { font-size:1.05rem; }
-  }
+
   .snowflake { position:fixed; top:-10px; color:#fff; font-size:1.2em; opacity:.7; animation:fall linear infinite; pointer-events:none; z-index:1; font-family: var(--emoji-font); }
   @keyframes fall { to { transform:translateY(105vh) rotate(360deg); } }
   header { text-align:center; padding:30px 20px 10px; position:relative; z-index:2; }
@@ -155,6 +152,27 @@
   .toast.show { transform:translateX(-50%) translateY(0); }
 
   @media (max-width:600px) {
+    .clocks {
+      top: 10px;
+      bottom: auto;
+      right: 10px;
+      transform: none;
+      gap: 6px;
+    }
+    .clock {
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 10px;
+    }
+    .clock .city { font-size: .55rem; margin-bottom: 2px; }
+    .clock .time { font-size: .9rem; }
+    .clock .date { font-size: .55rem; }
+
+    header { padding-top: 70px; }
+
+    .picker-wrap { margin: 16px auto; padding: 0 12px; }
+    .picker-custom { margin-bottom: 20px; }
+
     .card { flex:0 0 220px; height:300px; }
     .card .emoji { font-size:4rem; }
     header h1 { font-size:1.8rem; }
