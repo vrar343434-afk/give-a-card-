@@ -17,11 +17,7 @@
     --font-lobster: 'Lobster', cursive;
     --font-marck: 'Marck Script', cursive;
   }
-  body {
-    font-family:'Segoe UI',system-ui,sans-serif;
-    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    min-height:100vh; color:#fff; overflow-x:hidden;
-  }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); min-height:100vh; color:#fff; overflow-x:hidden; }
   .emoji-font, .card .emoji, .preview .big-emoji, .card-view .big-emoji, .emoji-item, .locked .lock-icon { font-family: var(--emoji-font); }
 
   .clocks { position:fixed; top:14px; right:14px; z-index:50; display:flex; gap:10px; }
@@ -39,7 +35,7 @@
   header p { color:#a8c0d0; margin-top:8px; }
 
   .picker-wrap { max-width:420px; margin:30px auto; text-align:center; position:relative; z-index:2; }
-  .picker-preview { width:100%; aspect-ratio:3/4; border-radius:18px; background-size:cover; background-position:center; box-shadow:0 8px 25px rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.1); margin-bottom:14px; }
+  .picker-preview { width:100%; min-height:320px; border-radius:18px; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; box-shadow:0 8px 25px rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.1); margin-bottom:14px; }
   .picker-label { font-size:1rem; color:#a8c0d0; margin-bottom:10px; }
   .picker-controls { display:flex; justify-content:center; gap:12px; }
   .picker-btn { width:60px; height:48px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.05); color:#fff; font-size:1.4rem; cursor:pointer; transition:.2s; }
@@ -53,7 +49,7 @@
   .close-btn { position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer; opacity:.7; z-index:5; }
   .close-btn:hover { opacity:1; color:#ff6b6b; }
 
-  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; transition:aspect-ratio .3s; background-size:cover; background-position:center; border:1px solid rgba(255,255,255,.1); touch-action:none; user-select:none; width:100%; max-width:480px; aspect-ratio:3/4; height:auto; }
+  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; border:1px solid rgba(255,255,255,.1); touch-action:none; user-select:none; width:100%; max-width:480px; min-height:320px; }
   .preview .shade { position:absolute; inset:0; pointer-events:none; }
   .drag-item { position:absolute; cursor:grab; padding:6px 10px; border-radius:8px; transition:outline .15s, background .15s; text-align:center; line-height:1.4; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; }
   .drag-item.fixed { cursor:default; }
@@ -122,7 +118,7 @@
 
   .receiver { position:fixed; inset:0; z-index:150; display:none; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); overflow-y:auto; }
   .receiver.active { display:flex; }
-  .card-view { max-width:640px; width:100%; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:cover; background-position:center; aspect-ratio:3/4; }
+  .card-view { max-width:640px; width:100%; min-height:360px; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:scale(1); opacity:1; } }
   .card-view .shade { position:absolute; inset:0; }
   .abs-item { position:absolute; padding:6px 10px; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; text-align:center; transform:translate(-50%,-50%); }
@@ -208,7 +204,7 @@
       <div class="shade" id="previewShade"></div>
       <div id="iconsContainer"></div>
       <div class="drag-item" id="dragText" style="left:50%;top:70%;"><span id="previewText"></span></div>
-      <div class="preview-hint" id="previewHint">Двигай элементы. Клик по × чтобы удалить.</div>
+      <div class="preview-hint" id="previewHint">Двигай элементы. Пинч/колёсико — масштаб.</div>
     </div>
 
     <div class="tabs" id="tabs">
@@ -225,7 +221,7 @@
         <div class="upload-box">
           <label for="imageInput" style="cursor:pointer;display:block;width:100%;">
             <div class="icon">📤</div>
-            <p>Нажми, чтобы загрузить с диска<br><small>Формат открытки подстроится под фото</small></p>
+            <p>Нажми, чтобы загрузить с диска<br><small>Картинка не обрезается</small></p>
             <input type="file" id="imageInput" accept="image/*">
           </label>
           <button class="paste-btn" onclick="pasteFromClipboard('bg')">📋 Вставить из буфера (Ctrl+V)</button>
@@ -247,7 +243,7 @@
         <div class="upload-box">
           <label for="stickerInput" style="cursor:pointer;display:block;width:100%;">
             <div class="icon">🖼️</div>
-            <p>Нажми, чтобы добавить картинку с диска<br><small>Её можно будет двигать по открытке</small></p>
+            <p>Нажми, чтобы добавить картинку с диска<br><small>Её можно двигать и масштабировать</small></p>
             <input type="file" id="stickerInput" accept="image/*">
           </label>
           <button class="paste-btn" onclick="pasteFromClipboard('sticker')">📋 Вставить из буфера (Ctrl+V)</button>
@@ -355,7 +351,9 @@ const EMOJI_LIST = ['🎄','🎅','🤶','🧑‍🎄','⛄','❄️','🌨️',
 
 let pickerIndex = 0;
 function renderPicker() {
-  document.getElementById('pickerPreview').style.background = `url(${BG_FILES[pickerIndex]}) center/cover no-repeat`;
+  const el = document.getElementById('pickerPreview');
+  el.style.background = `url(${BG_FILES[pickerIndex]}) center/contain no-repeat`;
+  el.style.backgroundColor = '#1a2a38';
 }
 function pickerPrev() { pickerIndex = (pickerIndex - 1 + BG_FILES.length) % BG_FILES.length; renderPicker(); }
 function pickerNext() { pickerIndex = (pickerIndex + 1) % BG_FILES.length; renderPicker(); }
@@ -378,7 +376,7 @@ function updateClocks() {
 updateClocks();
 setInterval(updateClocks, 1000);
 
-const state = { mode:'template', icons:[], bg:COLORS[0], imageData:null, aspect:'3/4', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1, textScale:1 };
+const state = { mode:'template', icons:[], bg:COLORS[0], imageData:null, aspect:'auto', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1, textScale:1 };
 const modal = document.getElementById('modal');
 const preview = document.getElementById('preview');
 const iconsContainer = document.getElementById('iconsContainer');
@@ -413,9 +411,18 @@ function renderColors() {
     const dot = document.createElement('div');
     dot.className = 'color-dot' + (c === state.bg && !state.imageData ? ' active' : '');
     dot.style.background = c;
-    dot.onclick = () => { state.imageData = null; state.bg = c; state.aspect = '3/4'; applyAspect(); updatePreview(); renderColors(); };
+    dot.onclick = () => { state.imageData = null; state.bg = c; state.aspect = 'auto'; applyAspect(); updatePreview(); renderColors(); };
     colorRow.appendChild(dot);
   });
+}
+function setAspectFromImage(file) {
+  const img = new Image();
+  img.onload = () => {
+    state.aspect = `${img.naturalWidth}/${img.naturalHeight}`;
+    applyAspect();
+    updatePreview();
+  };
+  img.src = file;
 }
 function renderBgGrid() {
   const grid = document.getElementById('bgGrid');
@@ -427,11 +434,10 @@ function renderBgGrid() {
     el.innerHTML = `<img src="${file}" alt="">`;
     el.onclick = () => {
       state.imageData = null;
-      state.bg = `url(${file}) center/cover no-repeat`;
-      state.aspect = 'auto';
-      applyAspect();
-      updatePreview();
+      state.bg = `url(${file}) center/contain no-repeat`;
+      setAspectFromImage(file);
       renderColors();
+      updatePreview();
     };
     grid.appendChild(el);
   });
@@ -478,19 +484,70 @@ function renderIcons() {
   });
 }
 function makeDraggable(el, setPos) {
-  let dragging = false, rect = null;
+  let dragging = false, rect = null, pinchStartDist = null, pinchStartScale = 1;
+
   const start = (cx, cy) => { if (state.mode === 'template') return; dragging = true; rect = preview.getBoundingClientRect(); el.classList.add('dragging'); move(cx, cy); };
-  const move = (cx, cy) => { if (!dragging) return; let x = ((cx - rect.left) / rect.width) * 100; let y = ((cy - rect.top) / rect.height) * 100; x = Math.max(5, Math.min(95, x)); y = Math.max(5, Math.min(95, y)); setPos(x, y); el.style.left = x + '%'; el.style.top = y + '%'; };
+  const move = (cx, cy) => {
+    if (!dragging) return;
+    let x = ((cx - rect.left) / rect.width) * 100;
+    let y = ((cy - rect.top) / rect.height) * 100;
+    x = Math.max(5, Math.min(95, x)); y = Math.max(5, Math.min(95, y));
+    setPos(x, y);
+    el.style.left = x + '%'; el.style.top = y + '%';
+  };
   const end = () => { if (!dragging) return; dragging = false; el.classList.remove('dragging'); };
-  el.addEventListener('mousedown', e => { if (state.mode === 'template') return; if (e.target.classList.contains('del-icon')) return; e.preventDefault(); start(e.clientX, e.clientY); });
+
+  el.addEventListener('mousedown', e => {
+    if (state.mode === 'template') return;
+    if (e.target.classList.contains('del-icon')) return;
+    e.preventDefault(); start(e.clientX, e.clientY);
+  });
   window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
   window.addEventListener('mouseup', end);
-  el.addEventListener('touchstart', e => { if (state.mode === 'template') return; if (e.target.classList.contains('del-icon')) return; if (e.touches.length !== 1) return; start(e.touches[0].clientX, e.touches[0].clientY); }, { passive:true });
-  window.addEventListener('touchmove', e => { if (!dragging || e.touches.length !== 1) return; e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); }, { passive:false });
-  window.addEventListener('touchend', end);
+
+  el.addEventListener('touchstart', e => {
+    if (state.mode === 'template') return;
+    if (e.target.classList.contains('del-icon')) return;
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartScale = (el.id === 'dragText') ? (state.textScale || 1) : ((state.icons.find(i => i.id === el.id) || {}).scale || 1);
+      return;
+    }
+    if (e.touches.length !== 1) return;
+    start(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', e => {
+    if (state.mode === 'template') return;
+    if (e.touches.length === 2 && pinchStartDist) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const scale = Math.max(0.3, Math.min(4, pinchStartScale * (dist / pinchStartDist)));
+      if (el.id === 'dragText') {
+        state.textScale = scale;
+        el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+      } else {
+        const item = state.icons.find(i => i.id === el.id);
+        if (item) { item.scale = scale; el.style.transform = `translate(-50%,-50%) scale(${scale})`; }
+      }
+      return;
+    }
+    if (!dragging || e.touches.length !== 1) return;
+    e.preventDefault();
+    move(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  window.addEventListener('touchend', e => {
+    if (e.touches.length < 2) pinchStartDist = null;
+    end();
+  });
+
   el.addEventListener('dragstart', e => e.preventDefault());
 
-  // Масштаб колёсиком
   el.addEventListener('wheel', e => {
     if (state.mode === 'template') return;
     e.preventDefault();
@@ -505,17 +562,17 @@ function makeDraggable(el, setPos) {
         el.style.transform = `translate(-50%,-50%) scale(${item.scale})`;
       }
     }
-  }, { passive:false });
+  }, { passive: false });
 }
 makeDraggable(dragText, (x,y) => { state.textPos = { x, y }; });
 function applyAspect() { preview.style.aspectRatio = state.aspect; }
-function detectAspect(imgW, imgH) { const ratio = imgW / imgH; if (ratio > 1.6) return '16/9'; else if (ratio > 1.15) return '4/3'; else if (ratio > 0.87) return '1/1'; else if (ratio > 0.62) return '3/4'; else return '9/16'; }
+function detectAspect(imgW, imgH) { return `${imgW}/${imgH}`; }
 
 document.getElementById('imageInput').addEventListener('change', async e => { const file = e.target.files[0]; if (!file) return; processBgImage(file); });
 document.getElementById('stickerInput').addEventListener('change', async e => { const file = e.target.files[0]; if (!file) return; processStickerImage(file); e.target.value = ''; });
 async function processBgImage(file) {
   try {
-    const { dataUrl, width, height } = await compressImage(file, 1000, 0.8);
+    const { dataUrl, width, height } = await compressImage(file, 1600, 0.85);
     state.imageData = dataUrl; state.aspect = detectAspect(width, height); applyAspect();
     state.textPos = { x:50, y:80 }; dragText.style.left = '50%'; dragText.style.top = '80%';
     updatePreview(); renderColors(); showToast('Формат подстроен под фото: ' + state.aspect, '#4ecdc4');
@@ -561,8 +618,8 @@ document.getElementById('fontSize').addEventListener('input', e => { state.fontS
 function setAlign(a) { state.align = a; document.querySelectorAll('.align-btn').forEach(b => b.classList.toggle('active', b.dataset.align === a)); updatePreview(); }
 textInput.addEventListener('input', () => { state.text = textInput.value; updatePreview(); });
 function updatePreview() {
-  if (state.imageData) { preview.style.background = `url(${state.imageData}) center/cover no-repeat`; document.getElementById('previewShade').style.background = 'rgba(0,0,0,.25)'; }
-  else { preview.style.background = state.bg; preview.style.backgroundSize = 'cover'; document.getElementById('previewShade').style.background = 'transparent'; }
+  if (state.imageData) { preview.style.background = `url(${state.imageData}) center/contain no-repeat`; document.getElementById('previewShade').style.background = 'rgba(0,0,0,.15)'; }
+  else { preview.style.background = state.bg; preview.style.backgroundSize = 'contain'; preview.style.backgroundRepeat = 'no-repeat'; preview.style.backgroundPosition = 'center'; document.getElementById('previewShade').style.background = 'transparent'; }
   const t = state.text.trim(); previewText.textContent = t; previewText.style.opacity = t ? 1 : 0;
   previewText.style.fontSize = state.fontSize + 'px'; previewText.style.color = state.textColor; previewText.style.fontFamily = state.textFont; previewText.style.textAlign = state.align;
   dragText.style.left = state.textPos.x + '%'; dragText.style.top = state.textPos.y + '%';
@@ -585,11 +642,13 @@ function openEditor(index) {
   resultBox.classList.remove('active'); generateBtn.textContent = 'Создать короткую ссылку';
   document.getElementById('imageInput').value = ''; document.getElementById('stickerInput').value = '';
   if (index === -1) {
-    state.bg = COLORS[0]; state.imageData = null; state.aspect = '3/4'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
+    state.bg = COLORS[0]; state.imageData = null; state.aspect = 'auto'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     textInput.value = ''; document.getElementById('recipientInput').value = ''; document.getElementById('senderInput').value = ''; document.getElementById('fontSize').value = 20; document.getElementById('fontSizeVal').textContent = '20px';
     setMode('custom');
   } else {
-    state.bg = `url(${BG_FILES[index]}) center/cover no-repeat`; state.imageData = null; state.aspect = 'auto'; state.textFont = 'var(--font-christmas)'; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
+    const file = BG_FILES[index];
+    state.bg = `url(${file}) center/contain no-repeat`; state.imageData = null; state.textFont = 'var(--font-christmas)'; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
+    setAspectFromImage(file);
     setMode('template');
   }
   document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('active', b.dataset.font === state.textFont));
@@ -688,25 +747,24 @@ function renderReceiverCard(card, isPreview, cardId) {
   const receiverEl = document.getElementById('receiver');
   const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : ''; const signature = card.s ? `\n\n— ${card.s}` : '';
   const fullText = escapeHtml(greeting + card.t + signature);
-  const aspect = card.asp || '3/4';
-  let bgStyle = card.img ? `background:url(${card.img}) center/cover no-repeat;` : `background:${card.b || '#1a2a38'};`;
+  const aspect = card.asp || 'auto';
+  let bgStyle = card.img ? `background:url(${card.img}) center/contain no-repeat;` : `background:${card.b || '#1a2a38'}; background-size:contain; background-repeat:no-repeat; background-position:center;`;
   let iconsHtml = '';
-  (card.icons || []).forEach(item => { let content = ''; if (item.type === 'image') content = `<img src="${item.value}" class="big-img" draggable="false">`; else content = `<div class="big-emoji">${item.value}</div>`; iconsHtml += `<div class="abs-item" style="left:${item.x}%;top:${item.y}%">${content}</div>`; });
+  (card.icons || []).forEach(item => {
+    let content = '';
+    if (item.type === 'image') content = `<img src="${item.value}" class="big-img" draggable="false">`;
+    else content = `<div class="big-emoji">${item.value}</div>`;
+    const sc = item.scale || 1;
+    iconsHtml += `<div class="abs-item" style="left:${item.x}%;top:${item.y}%;transform:translate(-50%,-50%) scale(${sc})">${content}</div>`;
+  });
   const selectedSound = card.snd || 1;
-  const previewBadge = isPreview
-    ? `<div style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;background:#ffd700;color:#1a2a38;padding:8px 18px;border-radius:20px;font-weight:700;font-family:sans-serif;">Предпросмотр</div>`
-    : '';
+  const previewBadge = isPreview ? `<div style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;background:#ffd700;color:#1a2a38;padding:8px 18px;border-radius:20px;font-weight:700;font-family:sans-serif;">Предпросмотр</div>` : '';
   const backBtn = isPreview ? `<button onclick="closePreview()" style="position:fixed;top:20px;left:20px;z-index:200;padding:10px 18px;border-radius:12px;border:1px solid #fff;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;">← Назад</button>` : '';
-  const remindBtn = !card.from_bot && !isPreview
-    ? `<a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display:inline-block;background:#4ecdc4;color:#0f2027;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-family:sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">🔔 Напомнить об открытке в MAX</a>`
-    : '';
-  receiverEl.innerHTML = `${previewBadge}${backBtn}<div class="card-view" style="${bgStyle} aspect-ratio:${aspect};">${card.img ? '<div class="shade" style="background:rgba(0,0,0,.25)"></div>' : ''}<div class="music-panel"><button class="music-btn" data-melody="${selectedSound}" onclick="playMelody(${selectedSound})">${selectedSound}</button></div>${iconsHtml}<div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%"><div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'};font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div></div>${remindBtn ? `<div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;text-align:center;">${remindBtn}</div>` : ''}</div>`;
+  const remindBtn = !card.from_bot && !isPreview ? `<a href="https://max.ru/se15249584_bot?start=remind" target="_blank" style="display:inline-block;background:#4ecdc4;color:#0f2027;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-family:sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">🔔 Напомнить об открытке в MAX</a>` : '';
+  receiverEl.innerHTML = `${previewBadge}${backBtn}<div class="card-view" style="${bgStyle}">${card.img ? '<div class="shade" style="background:rgba(0,0,0,.15)"></div>' : ''}<div class="music-panel"><button class="music-btn" data-melody="${selectedSound}" onclick="playMelody(${selectedSound})">${selectedSound}</button></div>${iconsHtml}<div class="abs-item" style="left:${card.tp.x}%;top:${card.tp.y}%"><div class="msg" style="font-family:${card.tf || 'var(--font-christmas)'};font-size:${card.fs || 20}px;color:${card.tc || '#fff'};text-align:${card.al || 'center'}">${fullText}</div></div>${remindBtn ? `<div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;text-align:center;">${remindBtn}</div>` : ''}</div>`;
   if (isPreview) receiverEl.classList.add('active');
 }
-function closePreview() {
-  document.getElementById('receiver').classList.remove('active');
-  modal.classList.add('active');
-}
+function closePreview() { document.getElementById('receiver').classList.remove('active'); modal.classList.add('active'); }
 function startIconAnimation() {
   const el = document.getElementById('animatedIcon'); if (!el) return; if (el.querySelector('img')) return;
   const emojis = ['🔒','⛄','🎄','🔔','🎁','❄️','🦌','✨','🧸','🌟']; let idx = 0;
