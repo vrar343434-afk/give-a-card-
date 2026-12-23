@@ -44,29 +44,16 @@
   .picker-btn:hover { background:rgba(78,205,196,.3); }
   .picker-btn.picker-ok { background:#4ecdc4; color:#0f2027; font-weight:700; }
 
-  /* Зелёная карточка «Создать с нуля» */
   .card-create {
-    margin-top:16px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:18px 20px;
-    border-radius:18px;
+    margin-top:16px; display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:18px 20px; border-radius:18px;
     border:3px dashed #4ecdc4;
     background:linear-gradient(135deg,#0b3d2e,#0f5132);
-    color:#fff;
-    font-size:1.1rem;
-    font-weight:700;
-    cursor:pointer;
+    color:#fff; font-size:1.1rem; font-weight:700; cursor:pointer;
     transition:transform .2s, box-shadow .2s, border-color .2s;
     box-shadow:0 8px 25px rgba(0,0,0,.35);
   }
-  .card-create:hover {
-    transform:translateY(-4px);
-    box-shadow:0 15px 40px rgba(78,205,196,.35);
-    border-color:#ffd700;
-  }
+  .card-create:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(78,205,196,.35); border-color:#ffd700; }
   .card-create .plus {
     width:36px; height:36px; border-radius:50%;
     background:#4ecdc4; color:#0f2027;
@@ -211,7 +198,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v1.6</div>
+<div class="version" id="versionBadge">v2.0</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -377,12 +364,17 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v1.6';
+const SITE_VERSION = 'v2.0';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
-const BG_FILES = ['bg1.jpeg','bg2.jpeg','bg3.jpeg','bg4.jpeg','bg5.jpeg','bg6.jpeg','bg7.png','bg8.png','bg9.jpeg','bg10.jpeg','bg11.png','bg12.jpg','bg13.png'];
-const STICKER_FILES = ['st1.png','st2.png','st3.png','st4.png','st5.png','st6.png','st7.png','st8.png','st9.png','st10.png','st11.png','st12.png','st13.png','st14.png','st15.png','st16.png','st17.png','st18.png','st19.png','st20.png','st21.png','st22.png','st23.png'];
+
+const BG_READY = ['bg1.jpeg','bg2.jpg','bg3.jpeg','bg4.jpg','bg5.jpeg','bg6.jpg','bg7.jpeg','bg8.jpg','bg9.jpeg','bg10.png','bg11.jpeg','bg12.jpg','bg13.png'];
+const BG_EXTRA = ['bg14.jpg','bg15.png','bg16.png','bg17.png'];
+const BG_FILES = BG_READY.concat(BG_EXTRA);
+
+const STICKER_FILES = ['st1.png','st2.png','st3.png','st4.png','st5.png','st6.png','st7.png','st8.png','st9.png','st10.png','st11.png','st12.png','st13.png','st14.png','st15.png','st16.png','st17.png','st18.png','st19.png','st20.png','st22.png','st23.png','st24.png','st25.png','st26.png'];
+
 const COLORS = ['linear-gradient(135deg,#0f5132,#198754)','linear-gradient(135deg,#7b1e1e,#c0392b)','linear-gradient(135deg,#1e3c72,#2a5298)','linear-gradient(135deg,#4a148c,#7b1fa2)','linear-gradient(135deg,#b71c1c,#e53935)','linear-gradient(135deg,#0288d1,#4fc3f7)','linear-gradient(135deg,#f9a825,#fbc02d)','linear-gradient(135deg,#283593,#3949ab)','linear-gradient(135deg,#004d40,#00796b)','linear-gradient(135deg,#e65100,#fb8c00)','linear-gradient(135deg,#880e4f,#c2185b)','linear-gradient(135deg,#1b5e20,#43a047)'];
 const TEXT_COLORS = ['#ffffff','#ffd700','#4ecdc4','#ff6b6b','#ff9f43','#e0e0e0','#000000','#b71c1c'];
 const EMOJI_LIST = ['🎄','🎅','🤶','🧑‍🎄','⛄','❄️','🌨️','🌲','🌿','🍀','🧦','🧤','🧣','🎁','🔔','🕯️','🎀','🎉','🎊','🎆','🎇','✨','🌟','⭐','💫','🌠','🧸','🍾','🥂','🍷','🍪','🍰','🥧','🍊','🍎','🥜','🌰','🐧','🦌','🥶','🧊','🌬️','☃️','🏔️','🏂','⛷️','🛷','🎿','⛸️','🌫️','😀','😃','😄','😁','😊','😇','🙂','😉','😍','🥰','😘','🤗','🤩','😎','🥳','🤠','🧐','🤓','😴','👋','🤚','✋','🖐️','👌','✌️','🤞','🤟','🤘','🤙','👍','👎','✊','🙏','👏','🙌','🤝','💪','❤️','🧡','💛','💚','💙','💜','🖤','🤍','💔','💕','💞','💓','💗','💖','🌸','🌺','🌻','🌹','🌷','🌼','🌳','🍁','🍂','🍃','🌱','🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐦','🦆','🦉','🦄','🐝','🦋','🍕','🍔','🍟','🌭','🍝','🍜','🍣','🍦','🍩','🎂','🧁','🍫','🍬','🍭','💎','👑','🏆','🥇','🎯','🎮','🎲','🎭','🎨','🎬','📸','📷','💡','📚','📝','✏️','📌','🔮','🎈'];
@@ -390,7 +382,7 @@ const EMOJI_LIST = ['🎄','🎅','🤶','🧑‍🎄','⛄','❄️','🌨️',
 let pickerIndex = 0;
 function renderPicker() {
   const el = document.getElementById('pickerPreview');
-  const file = BG_FILES[pickerIndex];
+  const file = BG_READY[pickerIndex];
   el.style.backgroundImage = `url(${file})`;
   const img = new Image();
   img.onload = () => {
@@ -403,8 +395,8 @@ function renderPicker() {
   };
   img.src = file;
 }
-function pickerPrev() { pickerIndex = (pickerIndex - 1 + BG_FILES.length) % BG_FILES.length; renderPicker(); }
-function pickerNext() { pickerIndex = (pickerIndex + 1) % BG_FILES.length; renderPicker(); }
+function pickerPrev() { pickerIndex = (pickerIndex - 1 + BG_READY.length) % BG_READY.length; renderPicker(); }
+function pickerNext() { pickerIndex = (pickerIndex + 1) % BG_READY.length; renderPicker(); }
 function pickerConfirm() { openEditor(pickerIndex); }
 renderPicker();
 window.addEventListener('resize', renderPicker);
@@ -694,7 +686,7 @@ function openEditor(index) {
     textInput.value = ''; document.getElementById('recipientInput').value = ''; document.getElementById('senderInput').value = ''; document.getElementById('fontSize').value = 20; document.getElementById('fontSizeVal').textContent = '20px';
     setMode('custom');
   } else {
-    const file = BG_FILES[index];
+    const file = BG_READY[index];
     state.bg = `url(${file}) center/contain no-repeat`; state.imageData = null; state.textFont = 'var(--font-christmas)'; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     setAspectFromImage(file);
     setMode('template');
