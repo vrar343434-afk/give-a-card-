@@ -43,7 +43,36 @@
   .picker-btn { width:60px; height:48px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.05); color:#fff; font-size:1.4rem; cursor:pointer; transition:.2s; }
   .picker-btn:hover { background:rgba(78,205,196,.3); }
   .picker-btn.picker-ok { background:#4ecdc4; color:#0f2027; font-weight:700; }
-  .picker-custom { margin-top:14px; padding:12px; border:2px dashed #4ecdc4; border-radius:12px; cursor:pointer; color:#4ecdc4; font-weight:600; }
+
+  /* Зелёная карточка «Создать с нуля» */
+  .card-create {
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:18px 20px;
+    border-radius:18px;
+    border:3px dashed #4ecdc4;
+    background:linear-gradient(135deg,#0b3d2e,#0f5132);
+    color:#fff;
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+  }
+  .card-create:hover {
+    transform:translateY(-4px);
+    box-shadow:0 15px 40px rgba(78,205,196,.35);
+    border-color:#ffd700;
+  }
+  .card-create .plus {
+    width:36px; height:36px; border-radius:50%;
+    background:#4ecdc4; color:#0f2027;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; font-weight:800; line-height:1;
+  }
 
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; backdrop-filter:blur(4px); }
   .modal.active { display:flex; }
@@ -51,7 +80,7 @@
   .close-btn { position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer; opacity:.7; z-index:5; }
   .close-btn:hover { opacity:1; color:#ff6b6b; }
 
-  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; border:1px solid rgba(255,255,255,.1); touch-action:none; user-select:none; width:100%; max-width:480px; max-height:70vh; }
+  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; border:none; touch-action:none; user-select:none; width:100%; max-width:480px; max-height:70vh; }
   .preview .shade { position:absolute; inset:0; pointer-events:none; }
   .drag-item { position:absolute; cursor:grab; padding:6px 10px; border-radius:8px; transition:outline .15s, background .15s; text-align:center; line-height:1.4; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; }
   .drag-item.fixed { cursor:default; }
@@ -62,7 +91,6 @@
   .del-icon { position:absolute; top:-8px; right:-8px; width:22px; height:22px; border-radius:50%; background:#ff6b6b; color:#fff; border:none; font-size:14px; font-weight:bold; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.4); z-index:10; }
   .drag-item:hover .del-icon { display:flex; }
   .drag-item.fixed .del-icon { display:none !important; }
-  .preview-hint { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); font-size:.75rem; color:rgba(255,255,255,.6); background:rgba(0,0,0,.5); padding:4px 12px; border-radius:20px; pointer-events:none; white-space:nowrap; }
 
   .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
   .tab { padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:#fff; cursor:pointer; font-size:.9rem; transition:.2s; }
@@ -157,7 +185,7 @@
     .clock .date { font-size:.55rem; }
     header { padding-top:70px; }
     .picker-wrap { margin:16px auto; padding:0 12px; }
-    .picker-custom { margin-bottom:20px; }
+    .card-create { padding:14px; font-size:1rem; }
     header h1 { font-size:1.8rem; }
     .editor { padding:20px; }
     .card-view .abs-item .big-emoji { font-size:3.5rem; }
@@ -183,7 +211,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v1.4</div>
+<div class="version" id="versionBadge">v1.6</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -198,7 +226,10 @@
     <button class="picker-btn picker-ok" onclick="pickerConfirm()">✓</button>
     <button class="picker-btn" onclick="pickerNext()">→</button>
   </div>
-  <div class="picker-custom" onclick="openEditor(-1)">＋ Создать с нуля</div>
+  <div class="card-create" onclick="openEditor(-1)">
+    <span class="plus">＋</span>
+    <span>Создать с нуля</span>
+  </div>
 </div>
 
 <div class="modal" id="modal">
@@ -209,7 +240,6 @@
       <div class="shade" id="previewShade"></div>
       <div id="iconsContainer"></div>
       <div class="drag-item" id="dragText" style="left:50%;top:70%;"><span id="previewText"></span></div>
-      <div class="preview-hint" id="previewHint">Двигай элементы. Пинч/колёсико — масштаб.</div>
     </div>
 
     <div class="tabs" id="tabs">
@@ -347,7 +377,7 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v1.4';
+const SITE_VERSION = 'v1.6';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
@@ -406,7 +436,6 @@ const colorRow = document.getElementById('colorRow');
 const textColorRow = document.getElementById('textColorRow');
 const resultBox = document.getElementById('resultBox');
 const linkOutput = document.getElementById('linkOutput');
-const previewHint = document.getElementById('previewHint');
 const resetBtn = document.getElementById('resetBtn');
 const generateBtn = document.getElementById('generateBtn');
 let activeTab = 'bg';
@@ -649,11 +678,11 @@ function setMode(mode) {
   state.mode = mode;
   if (mode === 'template') {
     document.querySelectorAll('.tab').forEach(t => { const show = t.dataset.tab === 'text' || t.dataset.tab === 'names' || t.dataset.tab === 'sound'; t.style.display = show ? '' : 'none'; });
-    switchTab('text'); dragText.classList.add('fixed'); previewHint.style.display = 'none'; resetBtn.style.display = 'none';
+    switchTab('text'); dragText.classList.add('fixed'); resetBtn.style.display = 'none';
     state.textPos = { x:50, y:70 }; applyAspect();
   } else {
     document.querySelectorAll('.tab').forEach(t => { t.style.display = ''; });
-    switchTab('bg'); dragText.classList.remove('fixed'); previewHint.style.display = ''; resetBtn.style.display = '';
+    switchTab('bg'); dragText.classList.remove('fixed'); resetBtn.style.display = '';
   }
   updatePreview();
 }
