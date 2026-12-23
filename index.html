@@ -72,7 +72,6 @@
   .drag-item:hover .del-icon { display:flex; }
   .drag-item.fixed .del-icon { display:none !important; }
 
-  /* === Уголок-масштабирование (v2.2) === */
   .resize-handle {
     position:absolute; bottom:-9px; right:-9px; width:26px; height:26px;
     border-radius:50%; background:#4ecdc4; color:#0f2027;
@@ -110,14 +109,6 @@
   .font-btn { padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:#fff; cursor:pointer; transition:.2s; font-size:1.1rem; text-align:center; }
   .font-btn:hover { background:rgba(255,255,255,.1); }
   .font-btn.active { background:#4ecdc4; color:#0f2027; border-color:#4ecdc4; }
-
-  .upload-box { border:2px dashed #4ecdc4; border-radius:14px; padding:20px; text-align:center; cursor:pointer; transition:.2s; background:rgba(78,205,196,.06); display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .upload-box:hover { background:rgba(78,205,196,.12); }
-  .upload-box .icon { font-size:2.5rem; margin-bottom:8px; font-family: var(--emoji-font); }
-  .upload-box p { color:#a8c0d0; font-size:.9rem; }
-  .upload-box input { display:none; }
-  .paste-btn { width:100%; padding:12px; margin-top:10px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:10px; color:#fff; cursor:pointer; font-size:.9rem; transition:.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
-  .paste-btn:hover { background:rgba(255,255,255,.2); }
 
   .emoji-search { width:100%; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; font-size:.95rem; margin-bottom:12px; }
   .emoji-search:focus { outline:none; border-color:#4ecdc4; }
@@ -206,7 +197,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v2.2</div>
+<div class="version" id="versionBadge">v2.3</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -247,18 +238,7 @@
 
     <div class="panel active" id="panel-bg">
       <div class="field">
-        <label>Фоновая картинка</label>
-        <div class="upload-box">
-          <label for="imageInput" style="cursor:pointer;display:block;width:100%;">
-            <div class="icon">📤</div>
-            <p>Нажми, чтобы загрузить с диска<br><small>Картинка не обрезается</small></p>
-            <input type="file" id="imageInput" accept="image/*">
-          </label>
-          <button class="paste-btn" onclick="pasteFromClipboard('bg')">📋 Вставить из буфера (Ctrl+V)</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Или выбери готовый фон</label>
+        <label>Выбери готовый фон</label>
         <div class="emoji-grid" id="bgGrid"></div>
       </div>
       <div class="field">
@@ -268,17 +248,6 @@
     </div>
 
     <div class="panel" id="panel-emoji">
-      <div class="field" style="margin-bottom:20px;">
-        <label>Своя картинка-стикер</label>
-        <div class="upload-box">
-          <label for="stickerInput" style="cursor:pointer;display:block;width:100%;">
-            <div class="icon">🖼️</div>
-            <p>Нажми, чтобы добавить картинку с диска<br><small>Её можно двигать и масштабировать</small></p>
-            <input type="file" id="stickerInput" accept="image/*">
-          </label>
-          <button class="paste-btn" onclick="pasteFromClipboard('sticker')">📋 Вставить из буфера (Ctrl+V)</button>
-        </div>
-      </div>
       <div class="field">
         <label>Готовые стикеры</label>
         <div class="emoji-grid" id="stickerGrid"></div>
@@ -372,7 +341,7 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v2.2';
+const SITE_VERSION = 'v2.3';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
@@ -534,7 +503,6 @@ function renderIcons() {
 function makeDraggable(el, setPos) {
   let dragging = false, rect = null, pinchStartDist = null, pinchStartScale = 1;
 
-  /* === Уголок-масштабирование (v2.2) === */
   const handle = document.createElement('div');
   handle.className = 'resize-handle';
   handle.textContent = '⤢';
@@ -683,52 +651,6 @@ makeDraggable(dragText, (x,y) => { state.textPos = { x, y }; });
 function applyAspect() { preview.style.aspectRatio = state.aspect; }
 function detectAspect(imgW, imgH) { return `${imgW}/${imgH}`; }
 
-document.getElementById('imageInput').addEventListener('change', async e => { const file = e.target.files[0]; if (!file) return; processBgImage(file); });
-document.getElementById('stickerInput').addEventListener('change', async e => { const file = e.target.files[0]; if (!file) return; processStickerImage(file); e.target.value = ''; });
-async function processBgImage(file) {
-  try {
-    const { dataUrl, width, height } = await compressImage(file, 1600, 0.85);
-    state.imageData = dataUrl; state.aspect = detectAspect(width, height); applyAspect();
-    state.textPos = { x:50, y:80 }; dragText.style.left = '50%'; dragText.style.top = '80%';
-    updatePreview(); renderColors(); showToast('Формат подстроен под фото: ' + state.aspect, '#4ecdc4');
-  } catch (err) { console.error(err); showToast('Не удалось загрузить картинку', '#ff6b6b'); }
-}
-async function processStickerImage(file) {
-  try { const { dataUrl } = await compressImage(file, 400, 0.7); addIconItem('image', dataUrl); showToast('Картинка добавлена!', '#4ecdc4'); }
-  catch (err) { console.error(err); showToast('Ошибка при загрузке картинки', '#ff6b6b'); }
-}
-async function pasteFromClipboard(target) {
-  try {
-    const items = await navigator.clipboard.read(); let imageFound = false;
-    for (const item of items) { const imageTypes = item.types.filter(t => t.startsWith('image/')); if (imageTypes.length > 0) { const blob = await item.getType(imageTypes[0]); const file = new File([blob], "pasted.png", { type: imageTypes[0] }); if (target === 'bg') await processBgImage(file); else await processStickerImage(file); imageFound = true; break; } }
-    if (!imageFound) showToast('В буфере нет картинки', '#ff6b6b');
-  } catch (err) { console.error(err); showToast('Нет доступа к буферу', '#ff6b6b'); }
-}
-window.addEventListener('paste', async e => {
-  if (!modal.classList.contains('active')) return;
-  const items = (e.clipboardData || e.originalEvent.clipboardData).items;
-  for (const item of items) { if (item.type.indexOf('image') === 0) { const blob = item.getAsFile(); if (!blob) continue; if (activeTab === 'bg') await processBgImage(blob); else await processStickerImage(blob); e.preventDefault(); break; } }
-});
-function compressImage(file, maxSide, quality) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (Math.max(w, h) > maxSide) { const k = maxSide / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
-        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext('2d'); const isPng = file.type === 'image/png';
-        if (!isPng) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
-        ctx.drawImage(img, 0, 0, w, h);
-        const mime = isPng && maxSide <= 500 ? 'image/png' : 'image/jpeg';
-        resolve({ dataUrl: canvas.toDataURL(mime, quality), width: w, height: h });
-      };
-      img.onerror = reject; img.src = reader.result;
-    };
-    reader.onerror = reject; reader.readAsDataURL(file);
-  });
-}
 document.getElementById('fontSize').addEventListener('input', e => { state.fontSize = parseInt(e.target.value); document.getElementById('fontSizeVal').textContent = state.fontSize + 'px'; updatePreview(); });
 function setAlign(a) { state.align = a; document.querySelectorAll('.align-btn').forEach(b => b.classList.toggle('active', b.dataset.align === a)); updatePreview(); }
 textInput.addEventListener('input', () => { state.text = textInput.value; updatePreview(); });
@@ -755,7 +677,6 @@ function setMode(mode) {
 }
 function openEditor(index) {
   resultBox.classList.remove('active'); generateBtn.textContent = 'Создать короткую ссылку';
-  document.getElementById('imageInput').value = ''; document.getElementById('stickerInput').value = '';
   if (index === -1) {
     state.bg = COLORS[0]; state.imageData = null; state.aspect = 'auto'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     textInput.value = ''; document.getElementById('recipientInput').value = ''; document.getElementById('senderInput').value = ''; document.getElementById('fontSize').value = 20; document.getElementById('fontSizeVal').textContent = '20px';
