@@ -197,7 +197,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v2.3</div>
+<div class="version" id="versionBadge">v2.4</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -240,10 +240,6 @@
       <div class="field">
         <label>Выбери готовый фон</label>
         <div class="emoji-grid" id="bgGrid"></div>
-      </div>
-      <div class="field">
-        <label>Или готовый градиент</label>
-        <div class="color-row" id="colorRow"></div>
       </div>
     </div>
 
@@ -341,7 +337,7 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v2.3';
+const SITE_VERSION = 'v2.4';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
@@ -352,7 +348,6 @@ const BG_FILES = BG_READY.concat(BG_EXTRA);
 
 const STICKER_FILES = ['st1.png','st2.png','st3.png','st4.png','st5.png','st6.png','st7.png','st8.png','st9.png','st10.png','st11.png','st12.png','st13.png','st14.png','st15.png','st16.png','st17.png','st18.png','st19.png','st20.png','st22.png','st23.png','st24.png','st25.png','st26.png'];
 
-const COLORS = ['linear-gradient(135deg,#0f5132,#198754)','linear-gradient(135deg,#7b1e1e,#c0392b)','linear-gradient(135deg,#1e3c72,#2a5298)','linear-gradient(135deg,#4a148c,#7b1fa2)','linear-gradient(135deg,#b71c1c,#e53935)','linear-gradient(135deg,#0288d1,#4fc3f7)','linear-gradient(135deg,#f9a825,#fbc02d)','linear-gradient(135deg,#283593,#3949ab)','linear-gradient(135deg,#004d40,#00796b)','linear-gradient(135deg,#e65100,#fb8c00)','linear-gradient(135deg,#880e4f,#c2185b)','linear-gradient(135deg,#1b5e20,#43a047)'];
 const TEXT_COLORS = ['#ffffff','#ffd700','#4ecdc4','#ff6b6b','#ff9f43','#e0e0e0','#000000','#b71c1c'];
 const EMOJI_LIST = ['🎄','🎅','🤶','🧑‍🎄','⛄','❄️','🌨️','🌲','🌿','🍀','🧦','🧤','🧣','🎁','🔔','🕯️','🎀','🎉','🎊','🎆','🎇','✨','🌟','⭐','💫','🌠','🧸','🍾','🥂','🍷','🍪','🍰','🥧','🍊','🍎','🥜','🌰','🐧','🦌','🥶','🧊','🌬️','☃️','🏔️','🏂','⛷️','🛷','🎿','⛸️','🌫️','😀','😃','😄','😁','😊','😇','🙂','😉','😍','🥰','😘','🤗','🤩','😎','🥳','🤠','🧐','🤓','😴','👋','🤚','✋','🖐️','👌','✌️','🤞','🤟','🤘','🤙','👍','👎','✊','🙏','👏','🙌','🤝','💪','❤️','🧡','💛','💚','💙','💜','🖤','🤍','💔','💕','💞','💓','💗','💖','🌸','🌺','🌻','🌹','🌷','🌼','🌳','🍁','🍂','🍃','🌱','🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐦','🦆','🦉','🦄','🐝','🦋','🍕','🍔','🍟','🌭','🍝','🍜','🍣','🍦','🍩','🎂','🧁','🍫','🍬','🍭','💎','👑','🏆','🥇','🎯','🎮','🎲','🎭','🎨','🎬','📸','📷','💡','📚','📝','✏️','📌','🔮','🎈'];
 
@@ -394,14 +389,13 @@ function updateClocks() {
 updateClocks();
 setInterval(updateClocks, 1000);
 
-const state = { mode:'template', icons:[], bg:COLORS[0], imageData:null, aspect:'auto', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1, textScale:1 };
+const state = { mode:'template', icons:[], bg:'#13232e', imageData:null, aspect:'auto', text:'', fontSize:20, textColor:'#ffffff', textFont:'var(--font-christmas)', align:'center', recipient:'', sender:'', textPos:{x:50,y:70}, sound:1, textScale:1 };
 const modal = document.getElementById('modal');
 const preview = document.getElementById('preview');
 const iconsContainer = document.getElementById('iconsContainer');
 const previewText = document.getElementById('previewText');
 const dragText = document.getElementById('dragText');
 const textInput = document.getElementById('textInput');
-const colorRow = document.getElementById('colorRow');
 const textColorRow = document.getElementById('textColorRow');
 const resultBox = document.getElementById('resultBox');
 const linkOutput = document.getElementById('linkOutput');
@@ -422,16 +416,6 @@ document.querySelectorAll('.font-btn').forEach(btn => {
     updatePreview();
   };
 });
-function renderColors() {
-  colorRow.innerHTML = '';
-  COLORS.forEach(c => {
-    const dot = document.createElement('div');
-    dot.className = 'color-dot' + (c === state.bg && !state.imageData ? ' active' : '');
-    dot.style.background = c;
-    dot.onclick = () => { state.imageData = null; state.bg = c; state.aspect = 'auto'; applyAspect(); updatePreview(); renderColors(); };
-    colorRow.appendChild(dot);
-  });
-}
 function setAspectFromImage(file) {
   const img = new Image();
   img.onload = () => {
@@ -453,7 +437,6 @@ function renderBgGrid() {
       state.imageData = null;
       state.bg = `url(${file}) center/contain no-repeat`;
       setAspectFromImage(file);
-      renderColors();
       updatePreview();
     };
     grid.appendChild(el);
@@ -678,7 +661,7 @@ function setMode(mode) {
 function openEditor(index) {
   resultBox.classList.remove('active'); generateBtn.textContent = 'Создать короткую ссылку';
   if (index === -1) {
-    state.bg = COLORS[0]; state.imageData = null; state.aspect = 'auto'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
+    state.bg = '#13232e'; state.imageData = null; state.aspect = 'auto'; state.text = ''; state.fontSize = 20; state.textColor = '#ffffff'; state.textFont = 'var(--font-christmas)'; state.align = 'center'; state.recipient = ''; state.sender = ''; state.icons = []; state.textPos = { x:50, y:70 }; state.sound = 1; state.textScale = 1;
     textInput.value = ''; document.getElementById('recipientInput').value = ''; document.getElementById('senderInput').value = ''; document.getElementById('fontSize').value = 20; document.getElementById('fontSizeVal').textContent = '20px';
     setMode('custom');
   } else {
@@ -688,7 +671,7 @@ function openEditor(index) {
     setMode('template');
   }
   document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('active', b.dataset.font === state.textFont));
-  applyAspect(); renderColors(); renderBgGrid(); renderStickerGrid(); renderTextColors(); renderEmojiPicker('');
+  applyAspect(); renderBgGrid(); renderStickerGrid(); renderTextColors(); renderEmojiPicker('');
   document.querySelectorAll('.align-btn').forEach(b => b.classList.toggle('active', b.dataset.align === 'center'));
   updatePreview(); modal.classList.add('active');
 }
