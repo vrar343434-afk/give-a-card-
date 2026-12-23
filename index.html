@@ -154,6 +154,16 @@
   .locked .status-line { margin-top:20px; font-size:.85rem; color:#a8c0d0; opacity:.7; line-height:1.6; }
   .locked .from-sender { margin-top:24px; font-size:1.1rem; color:#4ecdc4; font-style:italic; font-family: var(--font-marck); }
 
+  .code-box { margin-top:24px; padding:16px; background:rgba(78,205,196,.08); border-radius:14px; border:1px solid rgba(78,205,196,.35); text-align:center; }
+  .code-box .code-title { font-size:.85rem; color:#a8c0d0; margin-bottom:8px; line-height:1.5; }
+  .code-row { display:flex; gap:8px; justify-content:center; }
+  .code-row input { flex:1; max-width:220px; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.3); color:#4ecdc4; font-size:1.1rem; text-align:center; letter-spacing:2px; text-transform:lowercase; font-family:monospace; }
+  .code-row input:focus { outline:none; border-color:#4ecdc4; }
+  .code-row button { padding:12px 20px; border:none; border-radius:10px; background:#4ecdc4; color:#0f2027; font-weight:700; cursor:pointer; transition:.2s; }
+  .code-row button:hover { background:#3ab7af; }
+  .code-error { margin-top:10px; font-size:.85rem; color:#ff6b6b; display:none; }
+  .code-error.show { display:block; }
+
   .music-panel { position:absolute; top:16px; right:16px; display:flex; gap:8px; z-index:20; flex-wrap:wrap; justify-content:flex-end; }
   .music-btn { width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.35); color:#fff; font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px); transition:.2s; }
   .music-btn:hover { background:rgba(78,205,196,.6); }
@@ -179,6 +189,8 @@
     .card-view .abs-item .big-img { max-width:100px; max-height:100px; }
     .version { bottom:6px; right:8px; font-size:.55rem; }
     .resize-handle { width:30px; height:30px; font-size:16px; bottom:-11px; right:-11px; }
+    .locked { padding:28px 18px; }
+    .code-row input { max-width:none; }
   }
 </style>
 </head>
@@ -197,7 +209,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v2.4</div>
+<div class="version" id="versionBadge">v2.6</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -337,13 +349,13 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v2.4';
+const SITE_VERSION = 'v2.6';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
 
 const BG_READY = ['bg1.jpeg','bg2.jpg','bg3.jpeg','bg4.jpg','bg5.jpeg','bg6.jpg','bg7.jpeg','bg8.jpg','bg9.jpeg','bg10.png','bg11.jpeg','bg12.jpg','bg13.png'];
-const BG_EXTRA = ['bg14.jpg','bg15.png','bg16.png','bg17.png','bg18.png','bg19.png' ];
+const BG_EXTRA = ['bg14.png','bg15.png','bg16.png','bg17.png','bg18.jpg','bg19.png'];
 const BG_FILES = BG_READY.concat(BG_EXTRA);
 
 const STICKER_FILES = ['st1.png','st2.png','st3.png','st4.png','st5.png','st6.png','st7.png','st8.png','st9.png','st10.png','st11.png','st12.png','st13.png','st14.png','st15.png','st16.png','st17.png','st18.png','st19.png','st20.png','st22.png','st23.png','st24.png','st25.png','st26.png'];
@@ -383,8 +395,9 @@ function updateClocks() {
   document.getElementById('dateEkb').textContent = fmtDate(ekb);
   document.getElementById('timeMsk').textContent = fmtTime(msk);
   document.getElementById('dateMsk').textContent = fmtDate(msk);
-  document.getElementById('clockEkb').classList.toggle('dec31', ekb.getDate()===31 && ekb.getMonth()===11);
-  document.getElementById('clockMsk').classList.toggle('dec31', msk.getDate()===31 && msk.getMonth()===11);
+  const isHoliday = d => (d.getDate()===31 && d.getMonth()===11) || (d.getDate()===1 && d.getMonth()===0);
+  document.getElementById('clockEkb').classList.toggle('dec31', isHoliday(ekb));
+  document.getElementById('clockMsk').classList.toggle('dec31', isHoliday(msk));
 }
 updateClocks();
 setInterval(updateClocks, 1000);
@@ -720,9 +733,20 @@ function playMelody(num) {
   currentAudio.onended = () => { currentMelody = null; document.querySelectorAll('.music-btn').forEach(b => b.classList.remove('playing')); };
 }
 function stopMelody() { if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; } currentMelody = null; document.querySelectorAll('.music-btn').forEach(b => b.classList.remove('playing')); }
+
+/* === Логика дат и кода === */
 const STORAGE_KEY = 'card_first_open_';
+const UNLOCK_KEY = 'card_unlocked_';
+
 function isDec31(ts = Date.now()) { const d = new Date(ts); return d.getMonth() === 11 && d.getDate() === 31; }
+function isDec31OrJan1(ts = Date.now()) {
+  const d = new Date(ts);
+  return (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1);
+}
 function getFirstOpen(cardId) { const key = STORAGE_KEY + cardId; const raw = localStorage.getItem(key); if (raw) return parseInt(raw, 10); const now = Date.now(); localStorage.setItem(key, String(now)); return now; }
+function isUnlockedByCode(cardId) { return localStorage.getItem(UNLOCK_KEY + cardId) === '1'; }
+function markUnlockedByCode(cardId) { localStorage.setItem(UNLOCK_KEY + cardId, '1'); }
+
 async function showReceiver() {
   const hash = location.hash; if (!hash.startsWith('#card=')) return;
   const receiverEl = document.getElementById('receiver'); const cardId = hash.slice(6).split('&')[0];
@@ -742,26 +766,103 @@ async function showReceiver() {
   const isPreview = previewParam && card.preview === previewParam;
 
   const firstOpenTs = getFirstOpen(cardId);
-  const unlocked = isPreview || (!card.from_bot && isDec31(firstOpenTs));
+  const unlockedByCode = isUnlockedByCode(cardId);
+
+  // Правила:
+  // - preview-ссылка от бота открывается сразу;
+  // - если код был введён и запомнен — доступно 31 декабря и 1 января весь день;
+  // - без кода — только 31 декабря (день первого открытия);
+  // - from_bot (создано ботом) — по тем же правилам, что и обычные.
+  const unlocked =
+    isPreview ||
+    (unlockedByCode && isDec31OrJan1(Date.now())) ||
+    (!card.from_bot && isDec31(firstOpenTs));
 
   if (unlocked) {
     renderReceiverCard(card, isPreview, cardId);
   } else {
-    let firstIconHtml = '🔒', isImageIcon = false;
-    if (card.icons && card.icons.length > 0) {
-      const first = card.icons[0];
-      if (first.type === 'image') { firstIconHtml = `<img src="${first.value}" style="max-width:120px;max-height:120px;object-fit:contain;" onerror="this.style.display='none'">`; isImageIcon = true; }
-      else firstIconHtml = first.value;
-    }
-    const greeting = card.r ? `<div class="greeting">Для: ${escapeHtml(card.r)}</div>` : '';
-    const openDate = new Date(firstOpenTs);
-    const fmtFirstOpen = openDate.toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-    const fromSender = card.s ? `<div class="from-sender">От: ${escapeHtml(card.s)}</div>` : '';
-    receiverEl.innerHTML = `<div class="locked"><div class="lock-icon" id="animatedIcon">${firstIconHtml}</div>${greeting}<h2>Открытка пока запечатана</h2><p>Кто-то отправил тебе новогоднюю открытку,<br>но её можно открыть только в особый день.</p><div class="date-badge">31 декабря</div><div class="unlock-time">Откроется <b>31 декабря</b> по вашему местному времени.</div><div class="status-line">Время вашего первого открытия:<br><b>${fmtFirstOpen}</b></div>${fromSender}</div>`;
-    if (!isImageIcon) startIconAnimation();
+    renderLockedCard(receiverEl, card, cardId, firstOpenTs);
   }
   receiverEl.classList.add('active');
 }
+
+function renderLockedCard(receiverEl, card, cardId, firstOpenTs) {
+  let firstIconHtml = '🔒', isImageIcon = false;
+  if (card.icons && card.icons.length > 0) {
+    const first = card.icons[0];
+    if (first.type === 'image') { firstIconHtml = `<img src="${first.value}" style="max-width:120px;max-height:120px;object-fit:contain;" onerror="this.style.display='none'">`; isImageIcon = true; }
+    else firstIconHtml = first.value;
+  }
+  const greeting = card.r ? `<div class="greeting">Для: ${escapeHtml(card.r)}</div>` : '';
+  const openDate = new Date(firstOpenTs);
+  const fmtFirstOpen = openDate.toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  const fromSender = card.s ? `<div class="from-sender">От: ${escapeHtml(card.s)}</div>` : '';
+
+  receiverEl.innerHTML = `
+    <div class="locked">
+      <div class="lock-icon" id="animatedIcon">${firstIconHtml}</div>
+      ${greeting}
+      <h2>Открытка пока запечатана</h2>
+      <p>Кто-то отправил тебе новогоднюю открытку,<br>но её можно открыть только в особый день.</p>
+      <div class="date-badge">31 декабря — 1 января</div>
+      <div class="unlock-time">Откроется <b>31 декабря</b> и будет доступна <b>1 января</b> весь день.<br>Если у тебя есть код от бота — введи его ниже, и открытка откроется сразу.</div>
+      <div class="status-line">Время вашего первого открытия:<br><b>${fmtFirstOpen}</b></div>
+      ${fromSender}
+      <div class="code-box">
+        <div class="code-title">Есть код от бота? Введи его, чтобы открыть открытку<br>31 декабря и 1 января</div>
+        <div class="code-row">
+          <input type="text" id="unlockCodeInput" placeholder="например: a1b2c3d4" maxlength="16" autocomplete="off">
+          <button type="button" onclick="tryUnlockCode('${cardId}')">Открыть</button>
+        </div>
+        <div class="code-error" id="codeError">Неверный код. Проверь и попробуй ещё раз.</div>
+      </div>
+    </div>`;
+
+  if (!isImageIcon) startIconAnimation();
+
+  // Enter в поле кода
+  const inp = document.getElementById('unlockCodeInput');
+  if (inp) {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); tryUnlockCode(cardId); }
+    });
+  }
+}
+
+function tryUnlockCode(cardId) {
+  const inp = document.getElementById('unlockCodeInput');
+  const err = document.getElementById('codeError');
+  if (!inp) return;
+  const code = inp.value.trim().toLowerCase();
+  if (!code) {
+    if (err) { err.textContent = 'Введи код от бота.'; err.classList.add('show'); }
+    return;
+  }
+
+  // Загружаем карточку, чтобы сверить код
+  fetch(`https://api.jsonbin.io/v3/b/${cardId}/latest?meta=false`, { headers:{ 'X-Master-Key': JSONBIN_KEY } })
+    .then(r => { if (!r.ok) throw new Error('net'); return r.json(); })
+    .then(card => {
+      const expected = (card.preview || '').toLowerCase();
+      if (expected && code === expected) {
+        markUnlockedByCode(cardId);
+        // Если сейчас 31 декабря или 1 января — открываем сразу; иначе показываем, что код принят и запомнен
+        if (isDec31OrJan1(Date.now())) {
+          renderReceiverCard(card, false, cardId);
+          showToast('Код принят! Открытка открыта.', '#4ecdc4');
+        } else {
+          if (err) { err.textContent = 'Код принят! Открытка откроется 31 декабря и 1 января.'; err.style.color = '#4ecdc4'; err.classList.add('show'); }
+          showToast('Код принят! Откроется 31 декабря и 1 января.', '#4ecdc4');
+        }
+      } else {
+        if (err) { err.textContent = 'Неверный код. Проверь и попробуй ещё раз.'; err.style.color = '#ff6b6b'; err.classList.add('show'); }
+      }
+    })
+    .catch(() => {
+      if (err) { err.textContent = 'Не удалось проверить код. Попробуй позже.'; err.style.color = '#ff6b6b'; err.classList.add('show'); }
+    });
+}
+
 function renderReceiverCard(card, isPreview, cardId) {
   const receiverEl = document.getElementById('receiver');
   const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : ''; const signature = card.s ? `\n\n— ${card.s}` : '';
