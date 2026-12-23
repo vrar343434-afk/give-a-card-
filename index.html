@@ -46,11 +46,9 @@
 
   .card-create {
     margin-top:16px; display:flex; align-items:center; justify-content:center; gap:10px;
-    padding:18px 20px; border-radius:18px;
-    border:3px dashed #4ecdc4;
-    background:linear-gradient(135deg,#0b3d2e,#0f5132);
-    color:#fff; font-size:1.1rem; font-weight:700; cursor:pointer;
-    transition:transform .2s, box-shadow .2s, border-color .2s;
+    padding:18px 20px; border-radius:18px; border:3px dashed #4ecdc4;
+    background:linear-gradient(135deg,#0b3d2e,#0f5132); color:#fff; font-size:1.1rem; font-weight:700;
+    cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s;
     box-shadow:0 8px 25px rgba(0,0,0,.35);
   }
   .card-create:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(78,205,196,.35); border-color:#ffd700; }
@@ -73,6 +71,20 @@
   .del-icon { position:absolute; top:-8px; right:-8px; width:22px; height:22px; border-radius:50%; background:#ff6b6b; color:#fff; border:none; font-size:14px; font-weight:bold; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.4); z-index:10; }
   .drag-item:hover .del-icon { display:flex; }
   .drag-item.fixed .del-icon { display:none !important; }
+
+  /* === Уголок-масштабирование (v2.2) === */
+  .resize-handle {
+    position:absolute; bottom:-9px; right:-9px; width:26px; height:26px;
+    border-radius:50%; background:#4ecdc4; color:#0f2027;
+    display:none; align-items:center; justify-content:center;
+    font-size:15px; font-weight:800; cursor:nwse-resize;
+    box-shadow:0 2px 8px rgba(0,0,0,.5); z-index:12;
+    border:2px solid #0f2027; user-select:none; touch-action:none;
+  }
+  .drag-item:hover .resize-handle { display:flex; }
+  .drag-item.fixed .resize-handle { display:none !important; }
+  .drag-item.dragging .resize-handle { display:flex; }
+  .resize-handle:active { background:#ffd700; }
 
   .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
   .tab { padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:#fff; cursor:pointer; font-size:.9rem; transition:.2s; }
@@ -175,6 +187,7 @@
     .preview .drag-item .big-img { max-width:80px; max-height:80px; }
     .card-view .abs-item .big-img { max-width:100px; max-height:100px; }
     .version { bottom:6px; right:8px; font-size:.55rem; }
+    .resize-handle { width:30px; height:30px; font-size:16px; bottom:-11px; right:-11px; }
   }
 </style>
 </head>
@@ -193,7 +206,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v2.1</div>
+<div class="version" id="versionBadge">v2.2</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -359,7 +372,7 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v2.1';
+const SITE_VERSION = 'v2.2';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
@@ -521,6 +534,73 @@ function renderIcons() {
 function makeDraggable(el, setPos) {
   let dragging = false, rect = null, pinchStartDist = null, pinchStartScale = 1;
 
+  /* === Уголок-масштабирование (v2.2) === */
+  const handle = document.createElement('div');
+  handle.className = 'resize-handle';
+  handle.textContent = '⤢';
+  handle.title = 'Потяни, чтобы изменить размер';
+  el.appendChild(handle);
+
+  const setScale = (scale) => {
+    scale = Math.max(0.25, Math.min(4, scale));
+    if (el.id === 'dragText') {
+      state.textScale = scale;
+      el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+    } else {
+      const item = state.icons.find(i => i.id === el.id);
+      if (item) {
+        item.scale = scale;
+        el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+      }
+    }
+  };
+
+  handle.addEventListener('mousedown', e => {
+    if (state.mode === 'template') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const startScale = (el.id === 'dragText') ? (state.textScale || 1) : ((state.icons.find(i => i.id === el.id) || {}).scale || 1);
+    const rect0 = el.getBoundingClientRect();
+    const cx = rect0.left + rect0.width / 2;
+    const cy = rect0.top + rect0.height / 2;
+    const startDist = Math.hypot(e.clientX - cx, e.clientY - cy) || 1;
+    const onMove = ev => {
+      const d = Math.hypot(ev.clientX - cx, ev.clientY - cy);
+      setScale(startScale * (d / startDist));
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  });
+
+  handle.addEventListener('touchstart', e => {
+    if (state.mode === 'template') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const t = e.touches[0];
+    const startScale = (el.id === 'dragText') ? (state.textScale || 1) : ((state.icons.find(i => i.id === el.id) || {}).scale || 1);
+    const rect0 = el.getBoundingClientRect();
+    const cx = rect0.left + rect0.width / 2;
+    const cy = rect0.top + rect0.height / 2;
+    const startDist = Math.hypot(t.clientX - cx, t.clientY - cy) || 1;
+    const onMove = ev => {
+      const tt = ev.touches[0];
+      const d = Math.hypot(tt.clientX - cx, tt.clientY - cy);
+      setScale(startScale * (d / startDist));
+    };
+    const onEnd = () => {
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onEnd);
+      window.removeEventListener('touchcancel', onEnd);
+    };
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onEnd);
+    window.addEventListener('touchcancel', onEnd);
+  }, { passive: false });
+
   const start = (cx, cy) => { if (state.mode === 'template') return; dragging = true; rect = preview.getBoundingClientRect(); el.classList.add('dragging'); move(cx, cy); };
   const move = (cx, cy) => {
     if (!dragging) return;
@@ -534,7 +614,7 @@ function makeDraggable(el, setPos) {
 
   el.addEventListener('mousedown', e => {
     if (state.mode === 'template') return;
-    if (e.target.classList.contains('del-icon')) return;
+    if (e.target.classList.contains('del-icon') || e.target.classList.contains('resize-handle')) return;
     e.preventDefault(); start(e.clientX, e.clientY);
   });
   window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
@@ -542,7 +622,7 @@ function makeDraggable(el, setPos) {
 
   el.addEventListener('touchstart', e => {
     if (state.mode === 'template') return;
-    if (e.target.classList.contains('del-icon')) return;
+    if (e.target.classList.contains('del-icon') || e.target.classList.contains('resize-handle')) return;
     if (e.touches.length === 2) {
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
