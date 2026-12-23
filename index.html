@@ -54,12 +54,7 @@
     box-shadow:0 8px 25px rgba(0,0,0,.35);
   }
   .card-create:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(78,205,196,.35); border-color:#ffd700; }
-  .card-create .plus {
-    width:36px; height:36px; border-radius:50%;
-    background:#4ecdc4; color:#0f2027;
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.6rem; font-weight:800; line-height:1;
-  }
+  .card-create .plus { width:36px; height:36px; border-radius:50%; background:#4ecdc4; color:#0f2027; display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800; line-height:1; }
 
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; backdrop-filter:blur(4px); }
   .modal.active { display:flex; }
@@ -67,7 +62,7 @@
   .close-btn { position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer; opacity:.7; z-index:5; }
   .close-btn:hover { opacity:1; color:#ff6b6b; }
 
-  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; border:none; touch-action:none; user-select:none; width:100%; max-width:480px; max-height:70vh; }
+  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; border:none; touch-action:none; user-select:none; width:100%; max-width:480px; min-height:320px; max-height:70vh; }
   .preview .shade { position:absolute; inset:0; pointer-events:none; }
   .drag-item { position:absolute; cursor:grab; padding:6px 10px; border-radius:8px; transition:outline .15s, background .15s; text-align:center; line-height:1.4; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; }
   .drag-item.fixed { cursor:default; }
@@ -135,7 +130,7 @@
 
   .receiver { position:fixed; inset:0; z-index:150; display:none; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); overflow-y:auto; }
   .receiver.active { display:flex; }
-  .card-view { max-width:720px; width:100%; max-height:85vh; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; }
+  .card-view { max-width:720px; width:100%; min-height:420px; max-height:85vh; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:scale(1); opacity:1; } }
   .card-view .shade { position:absolute; inset:0; }
   .abs-item { position:absolute; padding:6px 10px; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; text-align:center; transform:translate(-50%,-50%); }
@@ -198,7 +193,7 @@
   </div>
 </div>
 
-<div class="version" id="versionBadge">v2.0</div>
+<div class="version" id="versionBadge">v2.1</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -364,7 +359,7 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
-const SITE_VERSION = 'v2.0';
+const SITE_VERSION = 'v2.1';
 document.getElementById('versionBadge').textContent = SITE_VERSION;
 
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
@@ -787,7 +782,10 @@ function renderReceiverCard(card, isPreview, cardId) {
   const receiverEl = document.getElementById('receiver');
   const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : ''; const signature = card.s ? `\n\n— ${card.s}` : '';
   const fullText = escapeHtml(greeting + card.t + signature);
-  let bgStyle = card.img ? `background:url(${card.img}) center/contain no-repeat;` : `background:${card.b || '#1a2a38'}; background-size:contain; background-repeat:no-repeat; background-position:center;`;
+  const aspect = (card.asp && card.asp !== 'auto') ? card.asp : '3/4';
+  let bgStyle = card.img
+    ? `background:url(${card.img}) center/contain no-repeat; aspect-ratio:${aspect};`
+    : `background:${card.b || '#1a2a38'}; background-size:contain; background-repeat:no-repeat; background-position:center; aspect-ratio:${aspect};`;
   let iconsHtml = '';
   (card.icons || []).forEach(item => {
     let content = '';
@@ -815,7 +813,7 @@ showReceiver();
 function createSnow() { for (let i = 0; i < 40; i++) { const s = document.createElement('div'); s.className = 'snowflake'; s.textContent = ['❄','❅','❆','•'][Math.floor(Math.random()*4)]; s.style.left = Math.random()*100 + 'vw'; s.style.animationDuration = (5 + Math.random()*10) + 's'; s.style.animationDelay = Math.random()*5 + 's'; s.style.fontSize = (0.6 + Math.random()*1.2) + 'em'; document.body.appendChild(s); } }
 createSnow();
 function showToast(msg, color) { const t = document.getElementById('toast'); t.textContent = msg; t.style.background = color || '#4ecdc4'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
-modal.addEventListener('click', e => { if (e.target === modal) closeEditor(); });
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
 </script>
 </body>
 </html>
