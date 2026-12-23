@@ -28,14 +28,16 @@
   .clock.dec31 { border-color:#4ecdc4; box-shadow:0 0 18px rgba(78,205,196,.5); }
   .clock.dec31 .time { color:#4ecdc4; }
 
+  .version { position:fixed; bottom:10px; right:12px; z-index:60; font-size:.65rem; color:rgba(168,192,208,.45); font-family:monospace; user-select:none; pointer-events:none; }
+
   .snowflake { position:fixed; top:-10px; color:#fff; font-size:1.2em; opacity:.7; animation:fall linear infinite; pointer-events:none; z-index:1; font-family: var(--emoji-font); }
   @keyframes fall { to { transform:translateY(105vh) rotate(360deg); } }
   header { text-align:center; padding:30px 20px 10px; position:relative; z-index:2; }
   header h1 { font-size:2.5rem; font-family: var(--font-christmas); background:linear-gradient(90deg,#ffd700,#ff6b6b,#4ecdc4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
   header p { color:#a8c0d0; margin-top:8px; }
 
-  .picker-wrap { max-width:420px; margin:30px auto; text-align:center; position:relative; z-index:2; }
-  .picker-preview { width:100%; min-height:320px; border-radius:18px; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; box-shadow:0 8px 25px rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.1); margin-bottom:14px; }
+  .picker-wrap { max-width:720px; margin:30px auto; text-align:center; position:relative; z-index:2; padding:0 16px; }
+  .picker-preview { width:100%; max-height:70vh; margin:0 auto 14px; border-radius:18px; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; box-shadow:0 8px 25px rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.1); transition:height .3s; }
   .picker-label { font-size:1rem; color:#a8c0d0; margin-bottom:10px; }
   .picker-controls { display:flex; justify-content:center; gap:12px; }
   .picker-btn { width:60px; height:48px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.05); color:#fff; font-size:1.4rem; cursor:pointer; transition:.2s; }
@@ -49,7 +51,7 @@
   .close-btn { position:absolute; top:14px; right:18px; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer; opacity:.7; z-index:5; }
   .close-btn:hover { opacity:1; color:#ff6b6b; }
 
-  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; border:1px solid rgba(255,255,255,.1); touch-action:none; user-select:none; width:100%; max-width:480px; min-height:320px; }
+  .preview { border-radius:16px; position:relative; margin:0 auto 20px; overflow:hidden; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; border:1px solid rgba(255,255,255,.1); touch-action:none; user-select:none; width:100%; max-width:480px; max-height:70vh; }
   .preview .shade { position:absolute; inset:0; pointer-events:none; }
   .drag-item { position:absolute; cursor:grab; padding:6px 10px; border-radius:8px; transition:outline .15s, background .15s; text-align:center; line-height:1.4; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; }
   .drag-item.fixed { cursor:default; }
@@ -118,7 +120,7 @@
 
   .receiver { position:fixed; inset:0; z-index:150; display:none; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); overflow-y:auto; }
   .receiver.active { display:flex; }
-  .card-view { max-width:640px; width:100%; min-height:360px; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#1a2a38; }
+  .card-view { max-width:720px; width:100%; max-height:85vh; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); animation:pop .6s cubic-bezier(.34,1.56,.64,1); position:relative; background-size:contain; background-position:center; background-repeat:no-repeat; background-color:#13232e; }
   @keyframes pop { from { transform:scale(.7); opacity:0; } to { transform:scale(1); opacity:1; } }
   .card-view .shade { position:absolute; inset:0; }
   .abs-item { position:absolute; padding:6px 10px; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; text-align:center; transform:translate(-50%,-50%); }
@@ -162,6 +164,7 @@
     .preview .drag-item .big-emoji { font-size:3rem; }
     .preview .drag-item .big-img { max-width:80px; max-height:80px; }
     .card-view .abs-item .big-img { max-width:100px; max-height:100px; }
+    .version { bottom:6px; right:8px; font-size:.55rem; }
   }
 </style>
 </head>
@@ -179,6 +182,8 @@
     <div class="date" id="dateMsk">--</div>
   </div>
 </div>
+
+<div class="version" id="versionBadge">v1.4</div>
 
 <header>
   <h1>Новогодние открытки</h1>
@@ -342,6 +347,9 @@
 <div class="toast" id="toast">Готово!</div>
 
 <script>
+const SITE_VERSION = 'v1.4';
+document.getElementById('versionBadge').textContent = SITE_VERSION;
+
 const JSONBIN_KEY = '$2a$10$/jqPT0nY2Rr5H9l7rLnAUOeET8lHH54AsM7GddDcaxppw0l0fcewm';
 const BG_FILES = ['bg1.jpeg','bg2.jpeg','bg3.jpeg','bg4.jpeg','bg5.jpeg','bg6.jpeg','bg7.png','bg8.png','bg9.jpeg','bg10.jpeg','bg11.png','bg12.jpg','bg13.png'];
 const STICKER_FILES = ['st1.png','st2.png','st3.png','st4.png','st5.png','st6.png','st7.png','st8.png','st9.png','st10.png','st11.png','st12.png','st13.png','st14.png','st15.png','st16.png','st17.png','st18.png','st19.png','st20.png','st21.png','st22.png','st23.png'];
@@ -352,13 +360,24 @@ const EMOJI_LIST = ['🎄','🎅','🤶','🧑‍🎄','⛄','❄️','🌨️',
 let pickerIndex = 0;
 function renderPicker() {
   const el = document.getElementById('pickerPreview');
-  el.style.background = `url(${BG_FILES[pickerIndex]}) center/contain no-repeat`;
-  el.style.backgroundColor = '#1a2a38';
+  const file = BG_FILES[pickerIndex];
+  el.style.backgroundImage = `url(${file})`;
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const maxW = Math.min(window.innerWidth - 32, 720);
+    const maxH = window.innerHeight * 0.7;
+    const scale = Math.min(maxW / w, maxH / h);
+    el.style.width = Math.round(w * scale) + 'px';
+    el.style.height = Math.round(h * scale) + 'px';
+  };
+  img.src = file;
 }
 function pickerPrev() { pickerIndex = (pickerIndex - 1 + BG_FILES.length) % BG_FILES.length; renderPicker(); }
 function pickerNext() { pickerIndex = (pickerIndex + 1) % BG_FILES.length; renderPicker(); }
 function pickerConfirm() { openEditor(pickerIndex); }
 renderPicker();
+window.addEventListener('resize', renderPicker);
 
 function updateClocks() {
   const now = new Date();
@@ -747,7 +766,6 @@ function renderReceiverCard(card, isPreview, cardId) {
   const receiverEl = document.getElementById('receiver');
   const greeting = card.r ? `Дорогой(ая) ${card.r}!\n\n` : ''; const signature = card.s ? `\n\n— ${card.s}` : '';
   const fullText = escapeHtml(greeting + card.t + signature);
-  const aspect = card.asp || 'auto';
   let bgStyle = card.img ? `background:url(${card.img}) center/contain no-repeat;` : `background:${card.b || '#1a2a38'}; background-size:contain; background-repeat:no-repeat; background-position:center;`;
   let iconsHtml = '';
   (card.icons || []).forEach(item => {
